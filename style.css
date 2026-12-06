@@ -757,3 +757,10 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .app-steps span:first-child { text-align: left; }
 .app-steps span:last-child { text-align: right; }
 .app-progress { margin-bottom: 14px; }
+
+/* subscribe: back to ink headings (medium size) + more air between the intro line and the choices */
+.app h3 { font-size: clamp(28px, 2.7vw, 40px); color: var(--ink); line-height: 1.15; margin: 6px 0 10px; }
+.app h3 .hl { color: var(--sky-deep); }
+.app .step > .muted { margin: 0 0 34px; font-size: 17px; }
+.sources { margin-bottom: 34px; }
+.step-nav { margin-top: 34px; }
