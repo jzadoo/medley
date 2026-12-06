@@ -337,98 +337,6 @@
       .to({}, { duration: 0.15 });
   })();
 
-  /* ================= SWAP: Me( ___ ) ================= */
-  (() => {
-    const word = $('.swap-word'), kind = $('.swap-kind'), input = $('.swap-input');
-    const dots = $$('.swap-dots i');
-    const line = $('.swap-line');
-    const moving = [$('.swap-me'), $('.swap-line .lp'), $('.swap-line .rp')];
-    // size of the whole line so any word fits the screen
-    const phFor = (n) => Math.min(innerHeight * 0.3, innerWidth * (innerWidth < 700 ? 0.15 : 0.21), (innerWidth * 0.9) / (1.95 + n * 0.42));
-    let ph = phFor(4);
-    line.style.setProperty('--ph', ph + 'px');
-    const PALETTE = [['#82beed', '#fde0cf'], ['#ffc7c9', '#35b27a'], ['#d1f367', '#7262d6'], ['#a498e8', '#faef80'], ['#8fdcb4', '#392f2d'], ['#392f2d', '#ffffff']];
-    const STAGES = [
-      { w: 'dley', bg: '#392f2d', fg: '#ffffff', k: 'a medley of everything you are' },
-      { w: 'trip', bg: '#82beed', fg: '#fde0cf', k: 'a story with an end → fold-out' },
-      { w: 'friend', bg: '#ffc7c9', fg: '#35b27a', k: 'a story that never ends → ring binder' },
-      { w: 'exhibition', bg: '#d1f367', fg: '#7262d6', k: 'a bundle that keeps stacking → pocket folder' },
-      { w: 'music', bg: '#a498e8', fg: '#faef80', k: 'a year, in data → poster' },
-    ];
-    let cur = '', stage = -1, typed = false;
-
-    const chip = (ch, s, i) => {
-      const c = document.createElement('span');
-      c.className = 'chip';
-      c.textContent = ch === ' ' ? '\u00a0' : ch;
-      const [bg, fg] = s ? [s.bg, s.fg] : PALETTE[i % PALETTE.length];
-      c.style.background = bg; c.style.color = fg;
-      c.style.setProperty('--r', ((Math.random() - 0.5) * 14).toFixed(1) + 'deg');
-      return c;
-    };
-
-    function setWord(text, style, mode) {
-      const old = [...word.children].filter((c) => !c.classList.contains('leaving'));
-      let keep = 0;
-      if (mode === 'type') while (keep < old.length && keep < text.length && old[keep].dataset.ch === text[keep]) keep++;
-      const before = moving.map((e) => e.getBoundingClientRect().left);
-      gsap.killTweensOf(line); gsap.set(line, { scale: 1 });
-      const newPh = phFor(text.length), ratio = ph / newPh;
-      old.slice(keep).forEach((c) => {
-        const l = c.offsetLeft, t = c.offsetTop;
-        c.classList.add('leaving'); c.style.left = l + 'px'; c.style.top = t + 'px';
-        gsap.to(c, { y: 140 + Math.random() * 90, x: (Math.random() - 0.5) * 90, rotation: (Math.random() - 0.5) * 100, opacity: 0, duration: 0.65, ease: 'power2.in', onComplete: () => c.remove() });
-      });
-      ph = newPh; line.style.setProperty('--ph', ph + 'px');
-      const fresh = [...text.slice(keep)].map((ch, i) => { const c = chip(ch, style, keep + i); c.dataset.ch = ch; return c; });
-      fresh.forEach((c) => word.appendChild(c));
-      moving.forEach((e) => { gsap.killTweensOf(e); gsap.set(e, { x: 0 }); });
-      const lr = line.getBoundingClientRect(), cx = lr.left + lr.width / 2;
-      moving.forEach((e, i) => {
-        const a = e.getBoundingClientRect().left;
-        const d = (before[i] - (cx + (a - cx) * ratio)) / ratio;
-        if (Math.abs(d) > 0.5) gsap.fromTo(e, { x: d }, { x: 0, duration: 0.65, ease: 'back.out(1.3)' });
-      });
-      if (Math.abs(ratio - 1) > 0.01) gsap.fromTo(line, { scale: ratio }, { scale: 1, duration: 0.65, ease: 'back.out(1.3)' });
-      if (fresh.length) gsap.from(fresh, { y: -90, scale: 0.2, rotation: () => (Math.random() - 0.5) * 70, opacity: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: mode === 'type' ? 0 : 0.06, delay: mode === 'type' ? 0 : 0.12 });
-      cur = text;
-    }
-
-    function setKind(t) {
-      if (kind.textContent === t) return;
-      gsap.to(kind, { opacity: 0, y: -8, duration: 0.15, onComplete: () => { kind.textContent = t; gsap.fromTo(kind, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }); } });
-    }
-
-    function goStage(i) {
-      if (i === stage) return;
-      stage = i;
-      dots.forEach((d, k) => d.classList.toggle('on', k === i));
-      if (typed) return;
-      setWord(STAGES[i].w, STAGES[i], 'swap');
-      setKind(STAGES[i].k);
-    }
-    goStage(0);
-    addEventListener('resize', () => { ph = phFor(cur.length); line.style.setProperty('--ph', ph + 'px'); });
-
-    ScrollTrigger.create({
-      trigger: '.swap-pin', start: 'top top', end: '+=260%', pin: true, anticipatePin: 1,
-      onUpdate: (st) => goStage(Math.min(STAGES.length - 1, Math.floor(st.progress * STAGES.length * 0.999))),
-    });
-
-    input.addEventListener('input', () => {
-      const v = input.value.toLowerCase().slice(0, 12);
-      if (v.trim()) {
-        typed = true;
-        setWord(v, null, 'type');
-        setKind('whatever you collect — it is still you.');
-      } else {
-        typed = false;
-        const s = STAGES[Math.max(0, stage)];
-        setWord(s.w, s, 'swap'); setKind(s.k);
-      }
-    });
-  })();
-
   /* ================= MANIFESTO ================= */
   gsap.from('.manifesto-title', {
     y: 60, opacity: 0, duration: 1, ease: 'power3.out',
@@ -764,6 +672,98 @@
     y: 140, opacity: 0, rotation: () => (Math.random() - 0.5) * 30, duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)',
     scrollTrigger: { trigger: '.shelf-row', start: 'top 85%' },
   });
+
+  /* ================= SWAP: Me( ___ ) ================= */
+  (() => {
+    const word = $('.swap-word'), kind = $('.swap-kind'), input = $('.swap-input');
+    const dots = $$('.swap-dots i');
+    const line = $('.swap-line');
+    const moving = [$('.swap-me'), $('.swap-line .lp'), $('.swap-line .rp')];
+    // size of the whole line so any word fits the screen
+    const phFor = (n) => Math.min(innerHeight * 0.3, innerWidth * (innerWidth < 700 ? 0.15 : 0.21), (innerWidth * 0.9) / (1.95 + n * 0.42));
+    let ph = phFor(4);
+    line.style.setProperty('--ph', ph + 'px');
+    const PALETTE = [['#82beed', '#fde0cf'], ['#ffc7c9', '#35b27a'], ['#d1f367', '#7262d6'], ['#a498e8', '#faef80'], ['#8fdcb4', '#392f2d'], ['#392f2d', '#ffffff']];
+    const STAGES = [
+      { w: 'dley', bg: '#392f2d', fg: '#ffffff', k: 'a medley of everything you are' },
+      { w: 'trip', bg: '#82beed', fg: '#fde0cf', k: 'a story with an end → fold-out' },
+      { w: 'friend', bg: '#ffc7c9', fg: '#35b27a', k: 'a story that never ends → ring binder' },
+      { w: 'exhibition', bg: '#d1f367', fg: '#7262d6', k: 'a bundle that keeps stacking → pocket folder' },
+      { w: 'music', bg: '#a498e8', fg: '#faef80', k: 'a year, in data → poster' },
+    ];
+    let cur = '', stage = -1, typed = false;
+
+    const chip = (ch, s, i) => {
+      const c = document.createElement('span');
+      c.className = 'chip';
+      c.textContent = ch === ' ' ? '\u00a0' : ch;
+      const [bg, fg] = s ? [s.bg, s.fg] : PALETTE[i % PALETTE.length];
+      c.style.background = bg; c.style.color = fg;
+      c.style.setProperty('--r', ((Math.random() - 0.5) * 14).toFixed(1) + 'deg');
+      return c;
+    };
+
+    function setWord(text, style, mode) {
+      const old = [...word.children].filter((c) => !c.classList.contains('leaving'));
+      let keep = 0;
+      if (mode === 'type') while (keep < old.length && keep < text.length && old[keep].dataset.ch === text[keep]) keep++;
+      const before = moving.map((e) => e.getBoundingClientRect().left);
+      gsap.killTweensOf(line); gsap.set(line, { scale: 1 });
+      const newPh = phFor(text.length), ratio = ph / newPh;
+      old.slice(keep).forEach((c) => {
+        const l = c.offsetLeft, t = c.offsetTop;
+        c.classList.add('leaving'); c.style.left = l + 'px'; c.style.top = t + 'px';
+        gsap.to(c, { y: 140 + Math.random() * 90, x: (Math.random() - 0.5) * 90, rotation: (Math.random() - 0.5) * 100, opacity: 0, duration: 0.65, ease: 'power2.in', onComplete: () => c.remove() });
+      });
+      ph = newPh; line.style.setProperty('--ph', ph + 'px');
+      const fresh = [...text.slice(keep)].map((ch, i) => { const c = chip(ch, style, keep + i); c.dataset.ch = ch; return c; });
+      fresh.forEach((c) => word.appendChild(c));
+      moving.forEach((e) => { gsap.killTweensOf(e); gsap.set(e, { x: 0 }); });
+      const lr = line.getBoundingClientRect(), cx = lr.left + lr.width / 2;
+      moving.forEach((e, i) => {
+        const a = e.getBoundingClientRect().left;
+        const d = (before[i] - (cx + (a - cx) * ratio)) / ratio;
+        if (Math.abs(d) > 0.5) gsap.fromTo(e, { x: d }, { x: 0, duration: 0.65, ease: 'back.out(1.3)' });
+      });
+      if (Math.abs(ratio - 1) > 0.01) gsap.fromTo(line, { scale: ratio }, { scale: 1, duration: 0.65, ease: 'back.out(1.3)' });
+      if (fresh.length) gsap.from(fresh, { y: -90, scale: 0.2, rotation: () => (Math.random() - 0.5) * 70, opacity: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: mode === 'type' ? 0 : 0.06, delay: mode === 'type' ? 0 : 0.12 });
+      cur = text;
+    }
+
+    function setKind(t) {
+      if (kind.textContent === t) return;
+      gsap.to(kind, { opacity: 0, y: -8, duration: 0.15, onComplete: () => { kind.textContent = t; gsap.fromTo(kind, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }); } });
+    }
+
+    function goStage(i) {
+      if (i === stage) return;
+      stage = i;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      if (typed) return;
+      setWord(STAGES[i].w, STAGES[i], 'swap');
+      setKind(STAGES[i].k);
+    }
+    goStage(0);
+    addEventListener('resize', () => { ph = phFor(cur.length); line.style.setProperty('--ph', ph + 'px'); });
+
+    ScrollTrigger.create({
+      trigger: '.swap-pin', start: 'top top', end: '+=260%', pin: true, anticipatePin: 1,
+      onUpdate: (st) => goStage(Math.min(STAGES.length - 1, Math.floor(st.progress * STAGES.length * 0.999))),
+    });
+
+    input.addEventListener('input', () => {
+      const v = input.value.toLowerCase().slice(0, 12);
+      if (v.trim()) {
+        typed = true;
+        setWord(v, null, 'type');
+        setKind('whatever you collect — it is still you.');
+      } else {
+        typed = false;
+        const s = STAGES[Math.max(0, stage)];
+        setWord(s.w, s, 'swap'); setKind(s.k);
+      }
+    });
+  })();
 
   /* ================= FILM ================= */
   (() => {

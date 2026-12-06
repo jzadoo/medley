@@ -629,3 +629,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 /* a little tighter between the four objects */
 .bundle-pin, .bundle-row { min-height: 78vh; min-height: 78svh; padding-top: 4vh; padding-bottom: 4vh; }
 .bundle + .bundle .bundle-pin, .bundle + .bundle .bundle-row { padding-top: 4vh; }
+
+/* swap now follows the white year section: cut edge on top */
+.swap { position: relative; }
+.swap::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 18px; background: var(--butter); clip-path: polygon(0.000% 0%, 2.083% 100%, 4.167% 0%, 6.250% 100%, 8.333% 0%, 10.417% 100%, 12.500% 0%, 14.583% 100%, 16.667% 0%, 18.750% 100%, 20.833% 0%, 22.917% 100%, 25.000% 0%, 27.083% 100%, 29.167% 0%, 31.250% 100%, 33.333% 0%, 35.417% 100%, 37.500% 0%, 39.583% 100%, 41.667% 0%, 43.750% 100%, 45.833% 0%, 47.917% 100%, 50.000% 0%, 52.083% 100%, 54.167% 0%, 56.250% 100%, 58.333% 0%, 60.417% 100%, 62.500% 0%, 64.583% 100%, 66.667% 0%, 68.750% 100%, 70.833% 0%, 72.917% 100%, 75.000% 0%, 77.083% 100%, 79.167% 0%, 81.250% 100%, 83.333% 0%, 85.417% 100%, 87.500% 0%, 89.583% 100%, 91.667% 0%, 93.750% 100%, 95.833% 0%, 97.917% 100%, 100.000% 0%, 100% 101%, 0% 101%); z-index: 1; }
