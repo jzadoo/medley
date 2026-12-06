@@ -673,6 +673,64 @@
     scrollTrigger: { trigger: '.shelf-row', start: 'top 85%' },
   });
 
+  /* ================= FILM ================= */
+  (() => {
+    const screen = $('.film-screen'), v = $('.film-video'), btn = $('.film-sound');
+    const reel = [
+      { src: 'assets/video/trip.mp4', bg: '#82beed' }, { src: 'assets/video/friend.mp4', bg: '#ffc7c9' },
+      { src: 'assets/video/exhibition.mp4', bg: '#c7df5c' }, { src: 'assets/video/music.mp4', bg: '#a498e8' },
+    ];
+    let reelMode = false, ri = 0, inView = false;
+    const play = () => { if (inView) v.play().catch(() => {}); };
+    function startReel() {
+      if (reelMode) return;
+      reelMode = true; v.loop = false; v.classList.remove('cover');
+      const tag = document.createElement('span'); tag.className = 'film-reel-tag'; tag.textContent = 'medley reel';
+      screen.appendChild(tag);
+      setReel(0);
+    }
+    function setReel(i) { ri = i % reel.length; v.src = reel[ri].src; screen.style.backgroundColor = reel[ri].bg; play(); }
+    v.addEventListener('ended', () => { if (reelMode) setReel(ri + 1); });
+    v.addEventListener('error', startReel);
+    v.classList.add('cover'); screen.style.backgroundColor = '#000';
+    v.src = 'main_video/main.mp4';
+
+    const toggle = () => {
+      v.muted = !v.muted;
+      btn.classList.toggle('on', !v.muted);
+      btn.firstChild.textContent = v.muted ? 'sound off' : 'sound on';
+      $('.film-screen').dataset.cursor = v.muted ? 'sound on' : 'sound off';
+      if (!v.muted) v.play().catch(() => {});
+    };
+    screen.addEventListener('click', toggle);
+
+    ScrollTrigger.create({
+      trigger: '.film', start: 'top 70%', end: 'bottom 30%',
+      onToggle: (st) => { inView = st.isActive; if (inView) play(); else v.pause(); },
+    });
+
+    const lp = $('.film-paren.lp'), rp = $('.film-paren.rp');
+    const st = { p: 0 };
+    const apply = () => {
+      const w = screen.offsetWidth, h = screen.offsetHeight;
+      const maxS = Math.min((innerWidth * 0.94) / w, (innerHeight * 0.86) / h);
+      const s0 = 0.62, sc = s0 + (maxS - s0) * st.p;
+      screen.style.transform = `scale(${sc})`;
+      screen.style.borderRadius = `${28 - 14 * st.p}px`;
+      const off = ((sc - 1) * w) / 2;
+      const fade = clamp(0, 1, 1 - (st.p - 0.6) / 0.4);
+      lp.style.transform = `translateX(${-off}px) rotate(${-8 * st.p}deg)`;
+      rp.style.transform = `translateX(${off}px) rotate(${8 * st.p}deg)`;
+      lp.style.opacity = rp.style.opacity = fade;
+    };
+    apply();
+    addEventListener('resize', apply);
+    gsap.to(st, {
+      p: 1, ease: 'none', onUpdate: apply,
+      scrollTrigger: { trigger: '.film-pin', start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1 },
+    });
+  })();
+
   /* ================= SWAP: Me( ___ ) ================= */
   (() => {
     const word = $('.swap-word'), kind = $('.swap-kind'), input = $('.swap-input');
@@ -762,64 +820,6 @@
         const s = STAGES[Math.max(0, stage)];
         setWord(s.w, s, 'swap'); setKind(s.k);
       }
-    });
-  })();
-
-  /* ================= FILM ================= */
-  (() => {
-    const screen = $('.film-screen'), v = $('.film-video'), btn = $('.film-sound');
-    const reel = [
-      { src: 'assets/video/trip.mp4', bg: '#82beed' }, { src: 'assets/video/friend.mp4', bg: '#ffc7c9' },
-      { src: 'assets/video/exhibition.mp4', bg: '#c7df5c' }, { src: 'assets/video/music.mp4', bg: '#a498e8' },
-    ];
-    let reelMode = false, ri = 0, inView = false;
-    const play = () => { if (inView) v.play().catch(() => {}); };
-    function startReel() {
-      if (reelMode) return;
-      reelMode = true; v.loop = false; v.classList.remove('cover');
-      const tag = document.createElement('span'); tag.className = 'film-reel-tag'; tag.textContent = 'medley reel';
-      screen.appendChild(tag);
-      setReel(0);
-    }
-    function setReel(i) { ri = i % reel.length; v.src = reel[ri].src; screen.style.backgroundColor = reel[ri].bg; play(); }
-    v.addEventListener('ended', () => { if (reelMode) setReel(ri + 1); });
-    v.addEventListener('error', startReel);
-    v.classList.add('cover'); screen.style.backgroundColor = '#000';
-    v.src = 'main_video/main.mp4';
-
-    const toggle = () => {
-      v.muted = !v.muted;
-      btn.classList.toggle('on', !v.muted);
-      btn.firstChild.textContent = v.muted ? 'sound off' : 'sound on';
-      $('.film-screen').dataset.cursor = v.muted ? 'sound on' : 'sound off';
-      if (!v.muted) v.play().catch(() => {});
-    };
-    screen.addEventListener('click', toggle);
-
-    ScrollTrigger.create({
-      trigger: '.film', start: 'top 70%', end: 'bottom 30%',
-      onToggle: (st) => { inView = st.isActive; if (inView) play(); else v.pause(); },
-    });
-
-    const lp = $('.film-paren.lp'), rp = $('.film-paren.rp');
-    const st = { p: 0 };
-    const apply = () => {
-      const w = screen.offsetWidth, h = screen.offsetHeight;
-      const maxS = Math.min((innerWidth * 0.94) / w, (innerHeight * 0.86) / h);
-      const s0 = 0.62, sc = s0 + (maxS - s0) * st.p;
-      screen.style.transform = `scale(${sc})`;
-      screen.style.borderRadius = `${28 - 14 * st.p}px`;
-      const off = ((sc - 1) * w) / 2;
-      const fade = clamp(0, 1, 1 - (st.p - 0.6) / 0.4);
-      lp.style.transform = `translateX(${-off}px) rotate(${-8 * st.p}deg)`;
-      rp.style.transform = `translateX(${off}px) rotate(${8 * st.p}deg)`;
-      lp.style.opacity = rp.style.opacity = fade;
-    };
-    apply();
-    addEventListener('resize', apply);
-    gsap.to(st, {
-      p: 1, ease: 'none', onUpdate: apply,
-      scrollTrigger: { trigger: '.film-pin', start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1 },
     });
   })();
 
