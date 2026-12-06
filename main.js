@@ -773,10 +773,11 @@
       const before = moving.map((e) => e.getBoundingClientRect().left);
       gsap.killTweensOf(line); gsap.set(line, { scale: 1 });
       const newPh = phFor(text.length), ratio = ph / newPh;
-      old.slice(keep).forEach((c) => {
+      old.slice(keep).forEach((c, i) => {
         const l = c.offsetLeft, t = c.offsetTop;
         c.classList.add('leaving'); c.style.left = l + 'px'; c.style.top = t + 'px';
-        gsap.to(c, { y: 140 + Math.random() * 90, x: (Math.random() - 0.5) * 90, rotation: (Math.random() - 0.5) * 100, opacity: 0, duration: 0.65, ease: 'power2.in', onComplete: () => c.remove() });
+        // old pieces shrink away in place (quick and tidy), new ones pop in after
+        gsap.to(c, { scale: 0.3, opacity: 0, duration: 0.2, delay: i * 0.02, ease: 'power2.in', onComplete: () => c.remove() });
       });
       ph = newPh; line.style.setProperty('--ph', ph + 'px');
       const fresh = [...text.slice(keep)].map((ch, i) => { const c = chip(ch, style, keep + i); c.dataset.ch = ch; return c; });
@@ -789,7 +790,7 @@
         if (Math.abs(d) > 0.5) gsap.fromTo(e, { x: d }, { x: 0, duration: 0.65, ease: 'back.out(1.3)' });
       });
       if (Math.abs(ratio - 1) > 0.01) gsap.fromTo(line, { scale: ratio }, { scale: 1, duration: 0.65, ease: 'back.out(1.3)' });
-      if (fresh.length) gsap.from(fresh, { y: -90, scale: 0.2, rotation: () => (Math.random() - 0.5) * 70, opacity: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: mode === 'type' ? 0 : 0.06, delay: mode === 'type' ? 0 : 0.12 });
+      if (fresh.length) gsap.from(fresh, { y: -90, scale: 0.2, rotation: () => (Math.random() - 0.5) * 70, opacity: 0, duration: 0.55, ease: 'back.out(2.2)', stagger: mode === 'type' ? 0 : 0.05, delay: mode === 'type' ? 0 : 0.2 });
       cur = text;
     }
 
