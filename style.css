@@ -687,3 +687,23 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 /* no empty yellow screen after the cut: the story overlaps the end of the hero */
 .story { margin-top: -100vh; margin-top: -100svh; position: relative; z-index: 2; transition: opacity .45s ease; }
 .story.pre { opacity: 0; pointer-events: none; }
+
+/* ritual steps: numbered stickers on a dashed cut line (no white boxes) */
+.ritual-steps { position: relative; gap: 22px; counter-reset: step; }
+.ritual-steps::before { content: ""; position: absolute; left: 23px; top: 24px; bottom: 24px; border-left: 3px dashed rgba(57,47,45,.35); }
+.ritual-steps li { counter-increment: step; display: flex; align-items: center; gap: 18px; padding: 0; border-radius: 0; background: none; opacity: .5; transform: none; }
+.ritual-steps li.on { background: none; transform: none; opacity: 1; }
+.ritual-steps li::before { content: counter(step); position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c); border: 3px solid var(--ink); font-family: var(--display); font-size: 24px; line-height: 1; padding-top: 3px; transition: transform .35s cubic-bezier(.3,1.8,.5,1), box-shadow .3s; }
+.ritual-steps li:nth-child(1) { --c: var(--butter); }
+.ritual-steps li:nth-child(2) { --c: var(--pink); }
+.ritual-steps li:nth-child(3) { --c: var(--lime); }
+.ritual-steps li:nth-child(4) { --c: var(--lav); }
+.ritual-steps li.on::before { transform: scale(1.18) rotate(-8deg); box-shadow: 3px 3px 0 var(--ink); }
+.ritual-steps li b { background: linear-gradient(transparent 58%, transparent 58%); transition: background .3s; padding: 0 2px; }
+.ritual-steps li.on b { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--c) 85%, #fff) 58%); }
+.ritual-steps li { display: block; position: relative; padding: 10px 0 10px 68px; min-height: 48px; }
+.ritual-steps li::before { position: absolute; left: 0; top: 50%; translate: 0 -50%; }
+.ritual-steps li, .ritual-steps li.on { opacity: 1; }
+.ritual-steps li { color: rgba(57,47,45,.5); transition: color .3s; }
+.ritual-steps li.on { color: var(--ink); }
+.ritual-steps li:not(.on)::before { background: color-mix(in srgb, var(--c) 55%, #82beed); border-color: rgba(57,47,45,.45); color: rgba(57,47,45,.55); }
