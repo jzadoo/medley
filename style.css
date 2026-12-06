@@ -562,3 +562,22 @@ body:has(.sub-page) { background: var(--pink); }
 .ritual::before, .film::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 18px; clip-path: polygon(0.000% 0%, 2.083% 100%, 4.167% 0%, 6.250% 100%, 8.333% 0%, 10.417% 100%, 12.500% 0%, 14.583% 100%, 16.667% 0%, 18.750% 100%, 20.833% 0%, 22.917% 100%, 25.000% 0%, 27.083% 100%, 29.167% 0%, 31.250% 100%, 33.333% 0%, 35.417% 100%, 37.500% 0%, 39.583% 100%, 41.667% 0%, 43.750% 100%, 45.833% 0%, 47.917% 100%, 50.000% 0%, 52.083% 100%, 54.167% 0%, 56.250% 100%, 58.333% 0%, 60.417% 100%, 62.500% 0%, 64.583% 100%, 66.667% 0%, 68.750% 100%, 70.833% 0%, 72.917% 100%, 75.000% 0%, 77.083% 100%, 79.167% 0%, 81.250% 100%, 83.333% 0%, 85.417% 100%, 87.500% 0%, 89.583% 100%, 91.667% 0%, 93.750% 100%, 95.833% 0%, 97.917% 100%, 100.000% 0%, 100% 101%, 0% 101%); z-index: 1; }
 .ritual::before { background: var(--sky); }
 .film::before { background: var(--ink); }
+
+/* big call-to-action: a coupon you cut out */
+.subscribe:not(.sub-page) { position: relative; }
+.subscribe:not(.sub-page)::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 18px; background: var(--pink); clip-path: polygon(0.000% 0%, 2.083% 100%, 4.167% 0%, 6.250% 100%, 8.333% 0%, 10.417% 100%, 12.500% 0%, 14.583% 100%, 16.667% 0%, 18.750% 100%, 20.833% 0%, 22.917% 100%, 25.000% 0%, 27.083% 100%, 29.167% 0%, 31.250% 100%, 33.333% 0%, 35.417% 100%, 37.500% 0%, 39.583% 100%, 41.667% 0%, 43.750% 100%, 45.833% 0%, 47.917% 100%, 50.000% 0%, 52.083% 100%, 54.167% 0%, 56.250% 100%, 58.333% 0%, 60.417% 100%, 62.500% 0%, 64.583% 100%, 66.667% 0%, 68.750% 100%, 70.833% 0%, 72.917% 100%, 75.000% 0%, 77.083% 100%, 79.167% 0%, 81.250% 100%, 83.333% 0%, 85.417% 100%, 87.500% 0%, 89.583% 100%, 91.667% 0%, 93.750% 100%, 95.833% 0%, 97.917% 100%, 100.000% 0%, 100% 101%, 0% 101%); z-index: 1; }
+.coupon { position: relative; padding: 22px; border: 3px dashed var(--ink); border-radius: 999px; margin-top: 8px; }
+.coupon-track { position: absolute; inset: -3px; border-radius: 999px; animation: snipAround 7s linear infinite; offset-path: inset(0 round 999px); pointer-events: none; }
+.coupon-snip { width: 34px; height: 34px; color: var(--ink); background: var(--pink); border-radius: 50%; position: absolute; left: -17px; top: calc(50% - 17px); }
+@supports (offset-path: inset(0 round 999px)) {
+  .coupon-track { inset: auto; width: 34px; height: 34px; left: 0; top: 0; offset-path: inset(-3px round 999px); offset-rotate: auto; animation: snipPath 7s linear infinite; }
+  .coupon-snip { left: 0; top: 0; }
+}
+@keyframes snipPath { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes snipAround { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.cta-big { display: inline-flex; align-items: center; gap: .3em; font-family: var(--display); font-size: clamp(28px, 3vw, 48px); line-height: 1; color: #fff; background: var(--ink); text-decoration: none; padding: .55em 1.1em .5em; border-radius: 999px; box-shadow: 6px 6px 0 var(--sky); transform: rotate(-2deg); animation: ctaBreathe 2.4s ease-in-out infinite; transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+.cta-big:hover { animation-play-state: paused; transform: rotate(0) translate(-3px, -3px) scale(1.04); box-shadow: 10px 10px 0 var(--sky); }
+.cta-brand b, .nav-cta b { color: var(--logo-blue); font-weight: inherit; }
+@keyframes ctaBreathe { 50% { transform: rotate(-2deg) scale(1.045); } }
+@media (prefers-reduced-motion: reduce) { .cta-big, .coupon-track { animation: none; } }
+.nav-cta { gap: 0; white-space: pre; }
