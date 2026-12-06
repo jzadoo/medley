@@ -112,7 +112,7 @@
     function build() {
       Composite.clear(world, false, true);
       W = stage.clientWidth; H = stage.clientHeight;
-      s = Math.min((W * (W < 700 ? 0.86 : 0.56)) / LOGO_W, (H * 0.26) / LOGO_H, 1.4);
+      s = Math.min((W * (W < 700 ? 0.88 : 0.64)) / LOGO_W, (H * 0.3) / LOGO_H, 1.6);
       hint.style.top = H * 0.43 - (LOGO_H * s) / 2 - 46 + 'px';
       const th = 200;
       walls = [
@@ -210,7 +210,8 @@
       }
     }
 
-    tidyBtn.addEventListener('click', () => {
+    // bring every letter home (used by the intro and by the "put it back" button)
+    function assemble(stagger = 0.05, done) {
       letters.forEach((it, i) => {
         const from = { x: it.body.position.x, y: it.body.position.y, a: it.body.angle };
         const to = home(it.m);
@@ -218,13 +219,14 @@
         it.tidying = true;
         const target = Math.round(from.a / (Math.PI * 2)) * Math.PI * 2;
         gsap.to(from, {
-          x: to.x, y: to.y, a: target, duration: 0.9, delay: i * 0.05, ease: 'back.out(1.4)',
+          x: to.x, y: to.y, a: target, duration: 0.9, delay: i * stagger, ease: 'back.out(1.4)',
           onUpdate: () => { Body.setPosition(it.body, { x: from.x, y: from.y }); Body.setAngle(it.body, from.a); },
-          onComplete: () => { it.tidying = false; it.dropped = false; Body.setAngle(it.body, 0); },
+          onComplete: () => { it.tidying = false; it.dropped = false; Body.setAngle(it.body, 0); if (done && i === letters.length - 1) done(); },
         });
       });
       tidyBtn.classList.remove('show');
-    });
+    }
+    tidyBtn.addEventListener('click', () => assemble());
 
     gsap.ticker.add(() => {
       if (!running) return;
@@ -246,13 +248,19 @@
     });
 
     // intro: letters pop in one by one
+    // intro: the letters rain down from everywhere, land, then get collected into the logo
     function intro() {
       build();
-      letters.forEach((it) => { it.el.style.opacity = 0; });
-      gsap.fromTo(letters.map((l) => l.el), { opacity: 0, scale: 0.4 }, {
-        opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.07, delay: 0.15,
-        onUpdate() {}, clearProps: 'scale',
+      hint.classList.add('wait');
+      letters.forEach((it, i) => {
+        Body.setPosition(it.body, { x: W * (0.12 + 0.76 * Math.random()), y: -120 - i * 70 });
+        Body.setAngle(it.body, (Math.random() - 0.5) * 1.6);
+        Body.setStatic(it.body, false);
+        Body.setVelocity(it.body, { x: (Math.random() - 0.5) * 5, y: 3 });
+        Body.setAngularVelocity(it.body, (Math.random() - 0.5) * 0.2);
+        it.dropped = true;
       });
+      setTimeout(() => assemble(0.06, () => { hint.classList.remove('wait'); }), 2100);
     }
     return { intro, setRunning: (v) => { running = v; } };
   })();

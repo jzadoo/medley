@@ -764,3 +764,5 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .app .step > .muted { margin: 0 0 34px; font-size: 17px; }
 .sources { margin-bottom: 34px; }
 .step-nav { margin-top: 34px; }
+
+.hero-hint.wait { visibility: hidden; }
