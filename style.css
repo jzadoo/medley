@@ -611,3 +611,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .nav .nav-cta:hover { transform: rotate(0) translate(-1px, -2px); box-shadow: 5px 5px 0 var(--sky); }
 .nav-logo { transform: rotate(-1.5deg); }
 .nav-logo.show:hover { transform: rotate(2deg) scale(1.05); }
+
+/* one object per screen */
+.bundle-pin, .bundle-row { min-height: 100vh; min-height: 100svh; align-content: center; }
+.bundle + .bundle .bundle-pin, .bundle + .bundle .bundle-row { padding-top: 7vh; }
