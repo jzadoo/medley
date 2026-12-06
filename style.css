@@ -1,5 +1,8 @@
 @font-face { font-family: "Doldam"; src: url("assets/fonts/jejudoldam.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "UhBee"; src: url("assets/fonts/uhbee.woff2") format("woff2"); font-display: swap; }
+/* Korean glyphs: only downloaded when Hangul actually appears on the page */
+@font-face { font-family: "Doldam"; src: url("assets/fonts/jejudoldam-ko.woff2") format("woff2"); font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "UhBee"; src: url("assets/fonts/uhbee-ko.woff2") format("woff2"); font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
 
 :root {
   color-scheme: light;
@@ -23,7 +26,7 @@
   --kraft: #c9a274;
   --kraft-d: #a9814f;
   --display: "Doldam", "Fredoka", system-ui, sans-serif;
-  --sans: "Fredoka", system-ui, -apple-system, sans-serif;
+  --sans: "Fredoka", "Jua", system-ui, -apple-system, sans-serif;
   --hand: "UhBee", "Fredoka", cursive;
   --gutter: clamp(16px, 4vw, 56px);
   --radius: 18px;
