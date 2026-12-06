@@ -457,64 +457,6 @@
       .to({}, { duration: 0.15 });
   })();
 
-  /* ================= FILM ================= */
-  (() => {
-    const screen = $('.film-screen'), v = $('.film-video'), btn = $('.film-sound');
-    const reel = [
-      { src: 'assets/video/trip.mp4', bg: '#82beed' }, { src: 'assets/video/friend.mp4', bg: '#ffc7c9' },
-      { src: 'assets/video/exhibition.mp4', bg: '#c7df5c' }, { src: 'assets/video/music.mp4', bg: '#a498e8' },
-    ];
-    let reelMode = false, ri = 0, inView = false;
-    const play = () => { if (inView) v.play().catch(() => {}); };
-    function startReel() {
-      if (reelMode) return;
-      reelMode = true; v.loop = false; v.classList.remove('cover');
-      const tag = document.createElement('span'); tag.className = 'film-reel-tag'; tag.textContent = 'medley reel';
-      screen.appendChild(tag);
-      setReel(0);
-    }
-    function setReel(i) { ri = i % reel.length; v.src = reel[ri].src; screen.style.backgroundColor = reel[ri].bg; play(); }
-    v.addEventListener('ended', () => { if (reelMode) setReel(ri + 1); });
-    v.addEventListener('error', startReel);
-    v.classList.add('cover'); screen.style.backgroundColor = '#000';
-    v.src = 'main_video/main.mp4';
-
-    const toggle = () => {
-      v.muted = !v.muted;
-      btn.classList.toggle('on', !v.muted);
-      btn.firstChild.textContent = v.muted ? 'sound off' : 'sound on';
-      $('.film-screen').dataset.cursor = v.muted ? 'sound on' : 'sound off';
-      if (!v.muted) v.play().catch(() => {});
-    };
-    screen.addEventListener('click', toggle);
-
-    ScrollTrigger.create({
-      trigger: '.film', start: 'top 70%', end: 'bottom 30%',
-      onToggle: (st) => { inView = st.isActive; if (inView) play(); else v.pause(); },
-    });
-
-    const lp = $('.film-paren.lp'), rp = $('.film-paren.rp');
-    const st = { p: 0 };
-    const apply = () => {
-      const w = screen.offsetWidth, h = screen.offsetHeight;
-      const maxS = Math.min((innerWidth * 0.94) / w, (innerHeight * 0.86) / h);
-      const s0 = 0.62, sc = s0 + (maxS - s0) * st.p;
-      screen.style.transform = `scale(${sc})`;
-      screen.style.borderRadius = `${28 - 14 * st.p}px`;
-      const off = ((sc - 1) * w) / 2;
-      const fade = clamp(0, 1, 1 - (st.p - 0.6) / 0.4);
-      lp.style.transform = `translateX(${-off}px) rotate(${-8 * st.p}deg)`;
-      rp.style.transform = `translateX(${off}px) rotate(${8 * st.p}deg)`;
-      lp.style.opacity = rp.style.opacity = fade;
-    };
-    apply();
-    addEventListener('resize', apply);
-    gsap.to(st, {
-      p: 1, ease: 'none', onUpdate: apply,
-      scrollTrigger: { trigger: '.film-pin', start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1 },
-    });
-  })();
-
   /* ================= SHORTS: deck + lightbox ================= */
   (() => {
     const cards = $$('.sf');
@@ -611,11 +553,20 @@
 
   // "living paper": a looping video of the same object, aligned on top of the still image.
   // box = where the video sits relative to the still (percent of its width/height).
-  function addLive(host, still, src, box) {
+  function addLive(host, still, src, box, maskSrc) {
     const v = document.createElement('video');
+    if (maskSrc) {
+      // show the video only inside the object's cut-out shape (hides any off-white video background)
+      const ms = `${(10000 / box.width).toFixed(3)}% ${(10000 / box.height).toFixed(3)}%`;
+      const mp = `${((-box.left / (box.width - 100)) * 100).toFixed(3)}% ${((-box.top / (box.height - 100)) * 100).toFixed(3)}%`;
+      for (const k of ['maskImage', 'webkitMaskImage']) v.style[k] = `url(${maskSrc})`;
+      for (const k of ['maskSize', 'webkitMaskSize']) v.style[k] = ms;
+      for (const k of ['maskPosition', 'webkitMaskPosition']) v.style[k] = mp;
+      for (const k of ['maskRepeat', 'webkitMaskRepeat']) v.style[k] = 'no-repeat';
+    }
     v.className = 'live-paper'; v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('aria-hidden', 'true');
-    Object.assign(v.style, { left: box.left + '%', top: box.top + '%', width: box.width + '%' });
+    Object.assign(v.style, { left: box.left + '%', top: box.top + '%', width: box.width + '%', height: box.height + '%' });
     host.appendChild(v);
     let on = false, visible = true;
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (on && visible) v.play().catch(() => {}); else v.pause(); }).observe(host);
@@ -632,7 +583,7 @@
   (() => {
     const el = $('.b-trip .fold');
     const f = makeFold(el);
-    const setLive = addLive(el, $('.fold-root', el), 'assets/video/trip-live.mp4', { left: -5.22, top: -86.08, width: 110.08 });
+    const setLive = addLive(el, $('.fold-root', el), 'assets/video/trip-live.mp4', { left: -5.24, top: -85.74, width: 110.47, height: 270.03 }, 'assets/img/trip.webp');
     const o = { d: 82 };
     gsap.timeline({
       scrollTrigger: {
@@ -664,23 +615,43 @@
       .fromTo(card, { y: -160, rotation: -30, opacity: 0 }, { y: 0, rotation: 8, opacity: 1, duration: 0.8, ease: 'bounce.out' })
       .to(card, { left: '44%', top: '0%', scale: 0.35, rotation: -10, duration: 0.7, ease: 'power2.in', delay: 0.9 })
       .to(card, { opacity: 0, duration: 0.15, onComplete: () => { vel += 3.2; } });
-    ScrollTrigger.create({ trigger: '.b-friend', start: 'top 40%', onEnter: () => tl.restart(), onEnterBack: () => tl.restart() });
+    const setLive = addLive(sw, $('img', sw), 'assets/video/friend-live.mp4', { left: -4.84, top: -26.0, width: 109.18, height: 154.88 }, 'assets/img/friend.webp');
+    ScrollTrigger.create({
+      trigger: '.b-friend', start: 'top 40%',
+      onEnter: () => { tl.restart(); setLive(true); }, onEnterBack: () => tl.restart(), onLeaveBack: () => setLive(false),
+    });
     gsap.from('.b-friend .bundle-copy', { x: -60, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.b-friend', start: 'top 60%' } });
   })();
 
-  // exhibition: folder opens
-  gsap.timeline({ scrollTrigger: { trigger: '.b-exhibition .bundle-pin', start: 'top top', end: '+=120%', scrub: 0.7, pin: true, anticipatePin: 1 } })
-    .fromTo('.folder-leaf', { rotationY: 180 }, { rotationY: 0, duration: 0.6, ease: 'power2.inOut' }, 0.08)
-    .fromTo('.folder', { rotation: -4, scale: 0.9 }, { rotation: 0, scale: 1, duration: 0.6 }, 0.08)
-    .to({}, { duration: 0.1 });
+  // exhibition: folder opens, then the tickets come alive
+  (() => {
+    const folder = $('.folder');
+    const setLive = addLive(folder, [$('.folder-right'), $('.folder-leaf')], 'assets/video/exhibition-live.mp4', { left: -14.32, top: -27.15, width: 128.46, height: 152.99 }, 'assets/img/exhibition.webp');
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.b-exhibition .bundle-pin', start: 'top top', end: '+=170%', scrub: 0.7, pin: true, anticipatePin: 1,
+        onUpdate: (st) => setLive(st.progress > 0.7),
+      },
+    })
+      .fromTo('.folder-leaf', { rotationY: 180 }, { rotationY: 0, duration: 0.6, ease: 'power2.inOut' }, 0.08)
+      .fromTo('.folder', { rotation: -4, scale: 0.9 }, { rotation: 0, scale: 1, duration: 0.6 }, 0.08)
+      .to({}, { duration: 0.35 });
+  })();
 
   // music: poster unfold
   (() => {
-    const f = makeFold($('.b-music .fold'));
+    const el = $('.b-music .fold');
+    const f = makeFold(el);
+    const setLive = addLive(el, $('.fold-root', el), 'assets/video/music-live.mp4', { left: -14.99, top: -1.04, width: 130.02, height: 101.46 }, 'assets/img/music.webp');
     const o = { d: 84 };
-    gsap.timeline({ scrollTrigger: { trigger: '.b-music .bundle-pin', start: 'top top', end: '+=120%', scrub: 0.7, pin: true, anticipatePin: 1 } })
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.b-music .bundle-pin', start: 'top top', end: '+=170%', scrub: 0.7, pin: true, anticipatePin: 1,
+        onUpdate: (st) => setLive(st.progress > 0.7),
+      },
+    })
       .to(o, { d: 0, duration: 0.65, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.05)
-      .to({}, { duration: 0.1 });
+      .to({}, { duration: 0.35 });
   })();
 
   ['.b-trip', '.b-exhibition', '.b-music'].forEach((b) => {
@@ -742,6 +713,64 @@
     y: 140, opacity: 0, rotation: () => (Math.random() - 0.5) * 30, duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)',
     scrollTrigger: { trigger: '.shelf-row', start: 'top 85%' },
   });
+
+  /* ================= FILM ================= */
+  (() => {
+    const screen = $('.film-screen'), v = $('.film-video'), btn = $('.film-sound');
+    const reel = [
+      { src: 'assets/video/trip.mp4', bg: '#82beed' }, { src: 'assets/video/friend.mp4', bg: '#ffc7c9' },
+      { src: 'assets/video/exhibition.mp4', bg: '#c7df5c' }, { src: 'assets/video/music.mp4', bg: '#a498e8' },
+    ];
+    let reelMode = false, ri = 0, inView = false;
+    const play = () => { if (inView) v.play().catch(() => {}); };
+    function startReel() {
+      if (reelMode) return;
+      reelMode = true; v.loop = false; v.classList.remove('cover');
+      const tag = document.createElement('span'); tag.className = 'film-reel-tag'; tag.textContent = 'medley reel';
+      screen.appendChild(tag);
+      setReel(0);
+    }
+    function setReel(i) { ri = i % reel.length; v.src = reel[ri].src; screen.style.backgroundColor = reel[ri].bg; play(); }
+    v.addEventListener('ended', () => { if (reelMode) setReel(ri + 1); });
+    v.addEventListener('error', startReel);
+    v.classList.add('cover'); screen.style.backgroundColor = '#000';
+    v.src = 'main_video/main.mp4';
+
+    const toggle = () => {
+      v.muted = !v.muted;
+      btn.classList.toggle('on', !v.muted);
+      btn.firstChild.textContent = v.muted ? 'sound off' : 'sound on';
+      $('.film-screen').dataset.cursor = v.muted ? 'sound on' : 'sound off';
+      if (!v.muted) v.play().catch(() => {});
+    };
+    screen.addEventListener('click', toggle);
+
+    ScrollTrigger.create({
+      trigger: '.film', start: 'top 70%', end: 'bottom 30%',
+      onToggle: (st) => { inView = st.isActive; if (inView) play(); else v.pause(); },
+    });
+
+    const lp = $('.film-paren.lp'), rp = $('.film-paren.rp');
+    const st = { p: 0 };
+    const apply = () => {
+      const w = screen.offsetWidth, h = screen.offsetHeight;
+      const maxS = Math.min((innerWidth * 0.94) / w, (innerHeight * 0.86) / h);
+      const s0 = 0.62, sc = s0 + (maxS - s0) * st.p;
+      screen.style.transform = `scale(${sc})`;
+      screen.style.borderRadius = `${28 - 14 * st.p}px`;
+      const off = ((sc - 1) * w) / 2;
+      const fade = clamp(0, 1, 1 - (st.p - 0.6) / 0.4);
+      lp.style.transform = `translateX(${-off}px) rotate(${-8 * st.p}deg)`;
+      rp.style.transform = `translateX(${off}px) rotate(${8 * st.p}deg)`;
+      lp.style.opacity = rp.style.opacity = fade;
+    };
+    apply();
+    addEventListener('resize', apply);
+    gsap.to(st, {
+      p: 1, ease: 'none', onUpdate: apply,
+      scrollTrigger: { trigger: '.film-pin', start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1 },
+    });
+  })();
 
   /* ================= SUBSCRIBE ================= */
   (() => {

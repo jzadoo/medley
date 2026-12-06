@@ -530,4 +530,4 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) { .boxshot-note { display: none; } .hot i { width: 20px; height: 20px; } }
 
 /* living paper video (aligned over the still object) */
-.live-paper { position: absolute; height: auto; max-width: none; opacity: 0; pointer-events: none; filter: brightness(1.021); z-index: 1; }
+.live-paper { position: absolute; max-width: none; object-fit: fill; opacity: 0; pointer-events: none; filter: brightness(1.021); z-index: 1; }
