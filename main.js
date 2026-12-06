@@ -587,12 +587,12 @@
     const o = { d: 82 };
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-trip .bundle-pin', start: 'top top', end: '+=170%', scrub: 0.7, pin: true, anticipatePin: 1,
-        onUpdate: (st) => setLive(st.progress > 0.7),
+        trigger: '.b-trip .bundle-pin', start: 'top top', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
+        onUpdate: (st) => setLive(st.progress > 0.56),
       },
     })
-      .to(o, { d: 0, duration: 0.7, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.05)
-      .to({}, { duration: 0.35 });
+      .to(o, { d: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.02)
+      .to({}, { duration: 0.4 });
   })();
 
   // friend: pendulum swing
@@ -629,13 +629,13 @@
     const setLive = addLive(folder, [$('.folder-right'), $('.folder-leaf')], 'assets/video/exhibition-live.mp4', { left: -14.32, top: -27.15, width: 128.46, height: 152.99 }, 'assets/img/exhibition.webp');
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-exhibition .bundle-pin', start: 'top top', end: '+=170%', scrub: 0.7, pin: true, anticipatePin: 1,
-        onUpdate: (st) => setLive(st.progress > 0.7),
+        trigger: '.b-exhibition .bundle-pin', start: 'top top', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
+        onUpdate: (st) => setLive(st.progress > 0.56),
       },
     })
-      .fromTo('.folder-leaf', { rotationY: 180 }, { rotationY: 0, duration: 0.6, ease: 'power2.inOut' }, 0.08)
-      .fromTo('.folder', { rotation: -4, scale: 0.9 }, { rotation: 0, scale: 1, duration: 0.6 }, 0.08)
-      .to({}, { duration: 0.35 });
+      .fromTo('.folder-leaf', { rotationY: 180 }, { rotationY: 0, duration: 0.5, ease: 'power2.inOut' }, 0.02)
+      .fromTo('.folder', { rotation: -4, scale: 0.9 }, { rotation: 0, scale: 1, duration: 0.5 }, 0.02)
+      .to({}, { duration: 0.4 });
   })();
 
   // music: poster unfold
@@ -646,18 +646,31 @@
     const o = { d: 84 };
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-music .bundle-pin', start: 'top top', end: '+=170%', scrub: 0.7, pin: true, anticipatePin: 1,
-        onUpdate: (st) => setLive(st.progress > 0.7),
+        trigger: '.b-music .bundle-pin', start: 'top top', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
+        onUpdate: (st) => setLive(st.progress > 0.56),
       },
     })
-      .to(o, { d: 0, duration: 0.65, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.05)
-      .to({}, { duration: 0.35 });
+      .to(o, { d: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.02)
+      .to({}, { duration: 0.4 });
   })();
 
   // bundle titles: what's inside the brackets keeps changing
   $$('.bundle-title[data-words]').forEach((t) => {
     const words = t.dataset.words.split(',');
     const wrap = $('.bt-w', t), word = wrap.firstElementChild;
+    const longest = words.reduce((a, b) => (b.length > a.length ? b : a));
+    const fit = () => {
+      t.style.fontSize = '';
+      const meas = document.createElement('span');
+      meas.className = 'bt-meas'; meas.textContent = `(${longest})`;
+      t.appendChild(meas);
+      const need = meas.offsetWidth, room = t.parentElement.clientWidth;
+      t.removeChild(meas);
+      if (need > room) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * room / need * 0.97) + 'px';
+    };
+    fit();
+    addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
     let i = 0, timer = null;
     const swap = () => {
       i = (i + 1) % words.length;
