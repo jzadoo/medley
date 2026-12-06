@@ -730,3 +730,6 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .story.arrive .frag:nth-child(15) { animation-delay: .94s; } .story.arrive .frag:nth-child(16) { animation-delay: 1.0s; }
 .story.arrive .scatter-t1 { animation: titleIn .8s cubic-bezier(.2,.8,.2,1) .35s both; }
 .story.arrive .scatter-foot { animation: titleIn .8s ease 1.1s both; }
+
+/* round record photos: zoom a touch so no paper rim shows at the edge */
+.frag.photo.round img, .hero-pieces .scrap-photo.round img { scale: 1.12; }
