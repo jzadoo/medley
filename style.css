@@ -639,3 +639,15 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 
 /* manifesto: headline only */
 .manifesto { padding: 20vh var(--gutter) 22vh; }
+
+/* ---------- shelf photo with an empty slot for next year ---------- */
+.shelf-shot { position: relative; max-width: 1100px; margin: 6vh auto 0; }
+.shelf-img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.ghost-box { position: absolute; left: 64.2%; top: 19.4%; width: 10.9%; height: 62.8%; border: 3px dashed rgba(57,47,45,.45); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2vw; background: rgba(255,255,255,.35); transform-origin: 50% 100%; }
+.ghost-box b { font-family: var(--display); font-weight: 400; font-size: clamp(18px, 2.4vw, 34px); color: rgba(57,47,45,.55); }
+.ghost-box .win { order: 2; font-family: var(--display); font-size: clamp(20px, 2.8vw, 40px); color: var(--logo-blue); opacity: .75; }
+.ghost-note { position: absolute; left: 77%; top: 46%; font-size: clamp(16px, 1.7vw, 24px); color: var(--sky-deep); transform: rotate(-5deg); white-space: nowrap; }
+.ghost-note::before { content: "← "; }
+.ghost-box b, .ghost-box .win { position: absolute; left: 0; right: 0; text-align: center; transform: translateY(-50%); }
+.ghost-box b { top: 33%; }
+.ghost-box .win { top: 53%; }

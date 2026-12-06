@@ -668,10 +668,13 @@
   })();
 
   gsap.from('.shelf-title', { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.shelf', start: 'top 75%' } });
-  gsap.from('.spine', {
-    y: 140, opacity: 0, rotation: () => (Math.random() - 0.5) * 30, duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)',
-    scrollTrigger: { trigger: '.shelf-row', start: 'top 85%' },
+  gsap.fromTo('.shelf-img', { y: 80, opacity: 0, scale: 0.95 }, {
+    y: 0, opacity: 1, scale: 1, ease: 'power2.out',
+    scrollTrigger: { trigger: '.shelf-shot', start: 'top 95%', end: 'top 45%', scrub: 0.6 },
   });
+  gsap.timeline({ scrollTrigger: { trigger: '.shelf-shot', start: 'top 40%' } })
+    .from('.ghost-box', { y: -320, rotation: -16, opacity: 0, duration: 1, ease: 'bounce.out' })
+    .from('.ghost-note', { opacity: 0, x: -20, duration: 0.5 }, '-=0.2');
 
   /* ================= FILM ================= */
   (() => {
