@@ -683,3 +683,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
   .so-exh { --x: 68%; --y: 72%; --w: 38vw; }
   .so-music { --x: 52%; --y: 86%; --w: 26vw; }
 }
+
+/* no empty yellow screen after the cut: the story overlaps the end of the hero */
+.story { margin-top: -100vh; margin-top: -100svh; position: relative; z-index: 2; transition: opacity .45s ease; }
+.story.pre { opacity: 0; pointer-events: none; }

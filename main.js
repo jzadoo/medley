@@ -274,6 +274,8 @@
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: '.hero', start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1,
+        // the next scene sits right behind the cut: show it the moment the yellow fills the screen
+        onLeave: () => $('.story').classList.remove('pre'), onEnterBack: () => $('.story').classList.add('pre'),
       },
     });
     tl.to('.cutline-label', { opacity: 0, duration: 0.08 }, 0)
