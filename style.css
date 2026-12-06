@@ -619,3 +619,9 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 /* approve ring: keep the svg its full size so the ring is centered; no dot before pressing */
 .hold svg { max-width: none; }
 .hold-fill { opacity: 0; }
+
+/* nav: brackets only (no tape, no colored chips) */
+.nav-links::before, .nav-links::after { display: none; }
+.nav-links a:hover, .nav-links a.on, .nav-links a:nth-child(even):hover, .nav-links a:nth-child(even).on { background: none; rotate: 0deg; }
+.nav-links a.on { font-weight: 600; }
+.nav-links a::before, .nav-links a::after { font-size: 22px; }
