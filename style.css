@@ -669,3 +669,17 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 /* photobook line now lives with the shelf */
 .shelf-lede { text-align: center; margin: 3vh auto 0; max-width: 40em; font-size: clamp(18px, 1.7vw, 26px); color: var(--ink-soft); }
 .shelf-lede b { color: var(--ink); font-weight: 600; }
+
+/* step 3 layout: words stacked on the left, papers on the right */
+.scatter-t3 { justify-self: start; align-self: center; margin: 0 0 0 clamp(24px, 6vw, 100px); text-align: left; font-size: clamp(40px, 5.2vw, 88px); line-height: 1.02; }
+.so-trip { --x: 63%; --y: 38%; --w: min(36vw, 580px); }
+.so-friend { --x: 52%; --y: 70%; --w: min(20vw, 320px); }
+.so-exh { --x: 70%; --y: 73%; --w: min(17vw, 270px); }
+.so-music { --x: 85%; --y: 63%; --w: min(12vw, 190px); }
+@media (max-width: 700px) {
+  .scatter-t3 { justify-self: center; align-self: start; margin: 12vh 0 0; text-align: center; font-size: 36px; }
+  .so-trip { --x: 50%; --y: 46%; --w: 84vw; }
+  .so-friend { --x: 28%; --y: 70%; --w: 44vw; }
+  .so-exh { --x: 68%; --y: 72%; --w: 38vw; }
+  .so-music { --x: 52%; --y: 86%; --w: 26vw; }
+}

@@ -316,7 +316,7 @@
     gsap.set('.scatter-t2', { yPercent: 30 });
 
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: '.scatter', start: 'top top', end: '+=290%', scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '.scatter', start: 'top top', end: '+=380%', scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
     });
     tl.to({}, { duration: 0.12 });
     frags.forEach((f, i) => {
@@ -334,12 +334,28 @@
       .to('.scatter-t2', { opacity: 1, yPercent: 0, duration: 0.2 }, 0.5)
       .to(lp, { x: () => -Math.min(innerWidth * 0.26, 420) - lp.offsetWidth, opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.55)
       .to(rp, { x: () => Math.min(innerWidth * 0.26, 420), opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.55)
-      // the pile of records turns into paper objects
-      .to(frags, { scale: 0, opacity: 0, duration: 0.18, stagger: 0.008, ease: 'power2.in' }, 1.0)
+      // the pile of records flies INTO the paper objects
+      .to([lp, rp], { opacity: 0, scale: 0.7, duration: 0.15 }, 1.0)
       .to('.scatter-t2', { opacity: 0, yPercent: -30, duration: 0.15 }, 1.0)
-      .fromTo('.scatter-t3', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 0.2 }, 1.12)
-      .fromTo('.so', { scale: 0, rotation: (i) => [-20, 16, -12, 22][i], opacity: 0 }, { scale: 1, rotation: (i) => [-3, -7, 5, 8][i], opacity: 1, duration: 0.3, stagger: 0.09, ease: 'back.out(1.8)' }, 1.15)
-      .to({}, { duration: 0.35 });
+      .fromTo('.scatter-t3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.2 }, 1.08)
+      .fromTo('.so', { scale: 0.5, rotation: (i) => [-14, 12, -10, 16][i], opacity: 0 }, { scale: 1, rotation: (i) => [-3, -7, 5, 8][i], opacity: 1, duration: 0.22, stagger: 0.05, ease: 'back.out(1.6)' }, 1.05);
+    // each record goes to the paper it belongs to
+    const target = ['trip', 'trip', 'music', 'friend', 'trip', 'friend', 'exh', 'trip', 'music', 'trip', 'friend', 'exh', 'music', 'exh', 'trip', 'music'];
+    const objPos = (k) => { const o = $('.so-' + k); const cs = getComputedStyle(o); return [parseFloat(cs.getPropertyValue('--x')) / 100 * innerWidth, parseFloat(cs.getPropertyValue('--y')) / 100 * innerHeight]; };
+    frags.forEach((f, i) => {
+      const k = target[i % target.length];
+      tl.to(f, {
+        x: () => objPos(k)[0] - (f.offsetLeft + f.offsetWidth / 2),
+        y: () => objPos(k)[1] - (f.offsetTop + f.offsetHeight / 2),
+        scale: 0.12, rotation: () => (Math.random() - 0.5) * 60, opacity: 0,
+        duration: 0.22, ease: 'power2.in',
+      }, 1.3 + i * 0.025);
+    });
+    // the papers "gulp" as records land in them
+    ['trip', 'friend', 'exh', 'music'].forEach((k, n) => {
+      tl.to('.so-' + k, { scale: 1.06, duration: 0.08, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 1.45 + n * 0.08);
+    });
+    tl.to({}, { duration: 0.35 });
   })();
 
   /* ================= RITUAL ================= */
