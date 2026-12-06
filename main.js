@@ -61,7 +61,8 @@
   /* ---------------- nav logo appears after the hero ---------------- */
   {
     const navLogo = $('.nav-logo');
-    const upd = () => navLogo.classList.toggle('show', scrollY > innerHeight * 0.35);
+    const bar = $('.progress');
+    const upd = () => { const on = scrollY > innerHeight * 0.35; navLogo.classList.toggle('show', on); bar.classList.toggle('show', on); };
     upd();
     addEventListener('scroll', upd, { passive: true });
   }
@@ -844,6 +845,16 @@
     // coming back with the browser's back button: hide the panel again
     addEventListener('pageshow', () => { cut.style.display = 'none'; });
   })();
+
+  /* ---------------- nav: highlight the section you're in ---------------- */
+  {
+    const links = $$('.nav-links a');
+    const spans = { '#story': ['.story', '.ritual'], '#bundles': ['.bundles-head', '#bundle-list'], '#year': ['.year', '.year'], '#film': ['.film', '.film'] };
+    links.forEach((a) => {
+      const [s, e] = spans[a.getAttribute('href')];
+      ScrollTrigger.create({ trigger: s, endTrigger: e, start: 'top center', end: 'bottom center', onToggle: (st) => a.classList.toggle('on', st.isActive) });
+    });
+  }
 
   /* ---------------- boot ---------------- */
   const boot = () => { hero.intro(); ScrollTrigger.refresh(); };

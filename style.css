@@ -592,3 +592,22 @@ body:has(.sub-page) { background: var(--pink); }
 /* nav logo hidden on the first screen of the home page */
 .nav-logo { transition: opacity .4s ease, transform .4s cubic-bezier(.3,1.4,.5,1); }
 body:not(:has(.sub-page)) .nav-logo:not(.show) { opacity: 0; transform: translateY(-14px) scale(.9); pointer-events: none; }
+
+/* ---------- cuter nav ---------- */
+.progress { transition: opacity .4s; }
+body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
+.nav-links { position: relative; gap: 2px; border-radius: 14px; padding: 6px 12px; transform: rotate(-.8deg); box-shadow: 0 3px 0 rgba(57,47,45,.1); }
+.nav-links::before, .nav-links::after { content: ""; position: absolute; top: -9px; width: 46px; height: 20px; background: rgba(250, 239, 128, .82); box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.nav-links::before { left: -16px; transform: rotate(-24deg); }
+.nav-links::after { right: -16px; transform: rotate(20deg); background: rgba(255, 199, 201, .85); }
+.nav-links a { position: relative; padding: 6px 16px; border-radius: 9px; transition: background .25s, rotate .3s cubic-bezier(.3,1.8,.5,1); }
+.nav-links a::before, .nav-links a::after { position: absolute; top: 50%; font-family: var(--display); font-size: 20px; line-height: 1; color: var(--logo-blue); opacity: 0; transition: opacity .2s, transform .3s cubic-bezier(.3,1.8,.5,1); }
+.nav-links a::before { content: "("; left: 3px; transform: translate(6px, -55%) scale(.4); }
+.nav-links a::after { content: ")"; right: 3px; transform: translate(-6px, -55%) scale(.4); }
+.nav-links a:hover, .nav-links a.on { background: color-mix(in srgb, var(--c) 60%, #fff); rotate: -2.5deg; }
+.nav-links a:nth-child(even):hover, .nav-links a:nth-child(even).on { rotate: 2deg; }
+.nav-links a:hover::before, .nav-links a.on::before, .nav-links a:hover::after, .nav-links a.on::after { opacity: 1; transform: translate(0, -55%) scale(1); }
+.nav .nav-cta { transform: rotate(1.5deg); box-shadow: 3px 3px 0 var(--sky); }
+.nav .nav-cta:hover { transform: rotate(0) translate(-1px, -2px); box-shadow: 5px 5px 0 var(--sky); }
+.nav-logo { transform: rotate(-1.5deg); }
+.nav-logo.show:hover { transform: rotate(2deg) scale(1.05); }
