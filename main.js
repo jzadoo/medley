@@ -336,26 +336,30 @@
       .to('.scatter-t2', { opacity: 1, yPercent: 0, duration: 0.2 }, 0.5)
       .to(lp, { x: () => -Math.min(innerWidth * 0.26, 420) - lp.offsetWidth, opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.55)
       .to(rp, { x: () => Math.min(innerWidth * 0.26, 420), opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.55)
-      // the pile of records flies INTO the paper objects
+      // the pile of records flies INTO the paper objects; each paper appears when its first record lands
       .to([lp, rp], { opacity: 0, scale: 0.7, duration: 0.15 }, 1.0)
       .to('.scatter-t2', { opacity: 0, yPercent: -30, duration: 0.15 }, 1.0)
-      .fromTo('.scatter-t3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.2 }, 1.08)
-      .fromTo('.so', { scale: 0.5, rotation: (i) => [-14, 12, -10, 16][i], opacity: 0 }, { scale: 1, rotation: (i) => [-3, -7, 5, 8][i], opacity: 1, duration: 0.22, stagger: 0.05, ease: 'back.out(1.6)' }, 1.05);
-    // each record goes to the paper it belongs to
+      .fromTo('.scatter-t3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.2 }, 1.08);
     const target = ['trip', 'trip', 'music', 'friend', 'trip', 'friend', 'exh', 'trip', 'music', 'trip', 'friend', 'exh', 'music', 'exh', 'trip', 'music'];
     const objPos = (k) => { const o = $('.so-' + k); const cs = getComputedStyle(o); return [parseFloat(cs.getPropertyValue('--x')) / 100 * innerWidth, parseFloat(cs.getPropertyValue('--y')) / 100 * innerHeight]; };
+    const T0 = 1.1, STEP = 0.022, FLY = 0.24;
+    gsap.set('.so', { opacity: 0, scale: 0.3 });
     frags.forEach((f, i) => {
       const k = target[i % target.length];
       tl.to(f, {
         x: () => objPos(k)[0] - (f.offsetLeft + f.offsetWidth / 2),
         y: () => objPos(k)[1] - (f.offsetTop + f.offsetHeight / 2),
-        scale: 0.12, rotation: () => (Math.random() - 0.5) * 60, opacity: 0,
-        duration: 0.22, ease: 'power2.in',
-      }, 1.3 + i * 0.025);
+        scale: 0.15, rotation: () => (Math.random() - 0.5) * 60,
+        duration: FLY, ease: 'power2.in',
+      }, T0 + i * STEP);
+      tl.to(f, { opacity: 0, duration: 0.06 }, T0 + i * STEP + FLY - 0.05);
     });
-    // the papers "gulp" as records land in them
     ['trip', 'friend', 'exh', 'music'].forEach((k, n) => {
-      tl.to('.so-' + k, { scale: 1.06, duration: 0.08, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 1.45 + n * 0.08);
+      const first = target.indexOf(k);
+      const land = T0 + first * STEP + FLY * 0.75;
+      tl.fromTo('.so-' + k, { scale: 0.3, opacity: 0, rotation: [-14, 12, -10, 16][n] }, { scale: 1, opacity: 1, rotation: [-3, -7, 5, 8][n], duration: 0.2, ease: 'back.out(1.8)' }, land);
+      // a little gulp each time another record lands in it
+      target.forEach((t, i) => { if (t === k && i !== first) tl.to('.so-' + k, { scale: 1.05, duration: 0.04, yoyo: true, repeat: 1 }, T0 + i * STEP + FLY - 0.02); });
     });
     tl.to({}, { duration: 0.35 });
   })();
