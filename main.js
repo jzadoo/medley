@@ -567,7 +567,10 @@
     v.className = 'live-paper'; v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('aria-hidden', 'true');
     Object.assign(v.style, { left: box.left + '%', top: box.top + '%', width: box.width + '%', height: box.height + '%' });
-    host.appendChild(v);
+    const clip = document.createElement('div');
+    clip.className = 'live-clip';
+    clip.appendChild(v);
+    host.appendChild(clip);
     let on = false, visible = true;
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (on && visible) v.play().catch(() => {}); else v.pause(); }).observe(host);
     return (want) => {
@@ -587,7 +590,7 @@
     const o = { d: 82 };
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-trip .bundle-pin', start: 'top top', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
+        trigger: '.b-trip .bundle-pin', start: 'center center', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
         onUpdate: (st) => setLive(st.progress > 0.56),
       },
     })
@@ -629,7 +632,7 @@
     const setLive = addLive(folder, [$('.folder-right'), $('.folder-leaf')], 'assets/video/exhibition-live.mp4', { left: -14.32, top: -27.15, width: 128.46, height: 152.99 }, 'assets/img/exhibition.webp');
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-exhibition .bundle-pin', start: 'top top', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
+        trigger: '.b-exhibition .bundle-pin', start: 'center center', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
         onUpdate: (st) => setLive(st.progress > 0.56),
       },
     })
@@ -646,7 +649,7 @@
     const o = { d: 84 };
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-music .bundle-pin', start: 'top top', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
+        trigger: '.b-music .bundle-pin', start: 'center center', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
         onUpdate: (st) => setLive(st.progress > 0.56),
       },
     })

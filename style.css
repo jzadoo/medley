@@ -581,3 +581,10 @@ body:has(.sub-page) { background: var(--pink); }
 @keyframes ctaBreathe { 50% { transform: rotate(-2deg) scale(1.045); } }
 @media (prefers-reduced-motion: reduce) { .cta-big, .coupon-track { animation: none; } }
 .nav-cta { gap: 0; white-space: pre; }
+
+/* bundles: content-height sections pinned at screen center, wider side margins */
+.bundle-pin, .bundle-row { min-height: 0; padding: 7vh clamp(24px, 7vw, 120px); }
+.bundle + .bundle .bundle-pin, .bundle + .bundle .bundle-row { padding-top: 4vh; }
+.fold, .folder, .swing-wrap { max-width: min(100%, 980px); justify-self: center; }
+.live-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.swing .live-clip { overflow: visible; }
