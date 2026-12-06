@@ -609,13 +609,39 @@
     return { set, get deg() { return deg; } };
   }
 
-  // trip: unfold
+  // "living paper": a looping video of the same object, aligned on top of the still image.
+  // box = where the video sits relative to the still (percent of its width/height).
+  function addLive(host, still, src, box) {
+    const v = document.createElement('video');
+    v.className = 'live-paper'; v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('aria-hidden', 'true');
+    Object.assign(v.style, { left: box.left + '%', top: box.top + '%', width: box.width + '%' });
+    host.appendChild(v);
+    let on = false, visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (on && visible) v.play().catch(() => {}); else v.pause(); }).observe(host);
+    return (want) => {
+      if (want === on) return;
+      on = want;
+      gsap.to(v, { opacity: want ? 1 : 0, duration: 0.7, ease: 'power1.inOut', overwrite: true });
+      gsap.to(still, { opacity: want ? 0 : 1, duration: 0.7, ease: 'power1.inOut', overwrite: true });
+      if (want) { v.currentTime = 0; if (visible) v.play().catch(() => {}); } else v.pause();
+    };
+  }
+
+  // trip: unfold, then the paper comes alive
   (() => {
-    const f = makeFold($('.b-trip .fold'));
+    const el = $('.b-trip .fold');
+    const f = makeFold(el);
+    const setLive = addLive(el, $('.fold-root', el), 'assets/video/trip-live.mp4', { left: -5.22, top: -86.08, width: 110.08 });
     const o = { d: 82 };
-    gsap.timeline({ scrollTrigger: { trigger: '.b-trip .bundle-pin', start: 'top top', end: '+=130%', scrub: 0.7, pin: true, anticipatePin: 1 } })
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.b-trip .bundle-pin', start: 'top top', end: '+=170%', scrub: 0.7, pin: true, anticipatePin: 1,
+        onUpdate: (st) => setLive(st.progress > 0.7),
+      },
+    })
       .to(o, { d: 0, duration: 0.7, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.05)
-      .to({}, { duration: 0.1 });
+      .to({}, { duration: 0.35 });
   })();
 
   // friend: pendulum swing

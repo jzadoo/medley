@@ -528,3 +528,6 @@ button { font: inherit; color: inherit; }
 .boxshot-note.n2 { left: 22%; bottom: 0; transform: rotate(-3deg); }
 .tray-note { text-align: center; margin: 4vh 0 0; font-size: 20px; color: var(--pink-deep); }
 @media (max-width: 760px) { .boxshot-note { display: none; } .hot i { width: 20px; height: 20px; } }
+
+/* living paper video (aligned over the still object) */
+.live-paper { position: absolute; height: auto; max-width: none; opacity: 0; pointer-events: none; filter: brightness(1.021); z-index: 1; }
