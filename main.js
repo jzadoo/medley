@@ -558,7 +558,7 @@
       if (lenis) lenis.start();
       if (ScrollTrigger.isInViewport(filmV)) filmV.play().catch(() => {});
     }
-    $$('.sf, .watch, .hot').forEach((el) => el.addEventListener('click', () => open(el.dataset.v)));
+    $$('.sf, .watch').forEach((el) => el.addEventListener('click', () => open(el.dataset.v)));
     lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('.lb-close')) close(); });
     lbv.addEventListener('click', () => { if (lbv.paused) lbv.play(); else lbv.pause(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
@@ -674,7 +674,6 @@
     y: 0, rotation: 0, scale: 1, opacity: 1, ease: 'power2.out',
     scrollTrigger: { trigger: '.boxshot', start: 'top 95%', end: 'top 35%', scrub: 0.6 },
   });
-  gsap.from('.hot', { scale: 0, duration: 0.5, stagger: 0.12, ease: 'back.out(3)', scrollTrigger: { trigger: '.boxshot', start: 'top 45%' } });
   gsap.from('.boxshot-note', { opacity: 0, y: 12, duration: 0.6, stagger: 0.2, scrollTrigger: { trigger: '.boxshot', start: 'top 45%' } });
 
   // stickers
