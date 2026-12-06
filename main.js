@@ -599,12 +599,12 @@
     const o = { d: 82 };
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-trip .bundle-pin', start: 'center center', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
-        onUpdate: (st) => setLive(st.progress > 0.56),
+        trigger: '.b-trip .fold', start: 'top 92%', end: 'center 52%', scrub: 0.6,
+        onUpdate: (st) => setLive(st.progress > 0.98),
       },
     })
-      .to(o, { d: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.02)
-      .to({}, { duration: 0.4 });
+      .to(o, { d: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0)
+      ;
   })();
 
   // friend: pendulum swing
@@ -641,13 +641,13 @@
     const setLive = addLive(folder, [$('.folder-right'), $('.folder-leaf')], 'assets/video/exhibition-live.mp4', { left: -14.32, top: -27.15, width: 128.46, height: 152.99 }, 'assets/img/exhibition.webp');
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-exhibition .bundle-pin', start: 'center center', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
-        onUpdate: (st) => setLive(st.progress > 0.56),
+        trigger: '.folder', start: 'top 92%', end: 'center 52%', scrub: 0.6,
+        onUpdate: (st) => setLive(st.progress > 0.98),
       },
     })
-      .fromTo('.folder-leaf', { rotationY: 180 }, { rotationY: 0, duration: 0.5, ease: 'power2.inOut' }, 0.02)
-      .fromTo('.folder', { rotation: -4, scale: 0.9 }, { rotation: 0, scale: 1, duration: 0.5 }, 0.02)
-      .to({}, { duration: 0.4 });
+      .fromTo('.folder-leaf', { rotationY: 180 }, { rotationY: 0, duration: 0.5, ease: 'power2.inOut' }, 0)
+      .fromTo('.folder', { rotation: -4, scale: 0.9 }, { rotation: 0, scale: 1, duration: 0.5 }, 0)
+      ;
   })();
 
   // music: poster unfold
@@ -658,12 +658,12 @@
     const o = { d: 84 };
     gsap.timeline({
       scrollTrigger: {
-        trigger: '.b-music .bundle-pin', start: 'center center', end: '+=110%', scrub: 0.5, pin: true, anticipatePin: 1,
-        onUpdate: (st) => setLive(st.progress > 0.56),
+        trigger: '.b-music .fold', start: 'top 92%', end: 'center 52%', scrub: 0.6,
+        onUpdate: (st) => setLive(st.progress > 0.98),
       },
     })
-      .to(o, { d: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0.02)
-      .to({}, { duration: 0.4 });
+      .to(o, { d: 0, duration: 0.5, ease: 'power1.inOut', onUpdate: () => f.set(o.d) }, 0)
+      ;
   })();
 
   // bundle titles: what's inside the brackets keeps changing
