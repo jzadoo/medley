@@ -316,7 +316,7 @@
     gsap.set('.scatter-t2', { yPercent: 30 });
 
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: '.scatter', start: 'top top', end: '+=190%', scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: '.scatter', start: 'top top', end: '+=290%', scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
     });
     tl.to({}, { duration: 0.12 });
     frags.forEach((f, i) => {
@@ -334,7 +334,12 @@
       .to('.scatter-t2', { opacity: 1, yPercent: 0, duration: 0.2 }, 0.5)
       .to(lp, { x: () => -Math.min(innerWidth * 0.26, 420) - lp.offsetWidth, opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.55)
       .to(rp, { x: () => Math.min(innerWidth * 0.26, 420), opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.55)
-      .to({}, { duration: 0.15 });
+      // the pile of records turns into paper objects
+      .to(frags, { scale: 0, opacity: 0, duration: 0.18, stagger: 0.008, ease: 'power2.in' }, 1.0)
+      .to('.scatter-t2', { opacity: 0, yPercent: -30, duration: 0.15 }, 1.0)
+      .fromTo('.scatter-t3', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 0.2 }, 1.12)
+      .fromTo('.so', { scale: 0, rotation: (i) => [-20, 16, -12, 22][i], opacity: 0 }, { scale: 1, rotation: (i) => [-3, -7, 5, 8][i], opacity: 1, duration: 0.3, stagger: 0.09, ease: 'back.out(1.8)' }, 1.15)
+      .to({}, { duration: 0.35 });
   })();
 
   /* ================= MANIFESTO ================= */

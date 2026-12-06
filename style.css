@@ -655,3 +655,13 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 /* main film title */
 .film-title { position: absolute; top: 11vh; left: 0; right: 0; text-align: center; color: #fff; font-size: clamp(40px, 5.5vw, 88px); z-index: 2; pointer-events: none; }
 .film-title span { color: var(--butter); }
+
+/* scatter, step 3: records come back as paper objects inside the brackets */
+.scatter-t3 { opacity: 0; align-self: start; margin-top: 13vh; font-size: clamp(40px, 6vw, 100px); }
+.scatter-t3 em { font-style: normal; color: var(--sky-deep); }
+.scatter-objs { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.so { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; translate: -50% -50%; opacity: 0; filter: drop-shadow(0 10px 18px rgba(57,47,45,.18)); }
+.so-trip { --x: 50%; --y: 50%; --w: min(34vw, 560px); }
+.so-friend { --x: 38%; --y: 70%; --w: min(19vw, 300px); }
+.so-exh { --x: 55%; --y: 72%; --w: min(16vw, 260px); }
+.so-music { --x: 66.5%; --y: 66%; --w: min(11vw, 180px); }
