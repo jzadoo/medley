@@ -665,3 +665,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .so-friend { --x: 38%; --y: 70%; --w: min(19vw, 300px); }
 .so-exh { --x: 55%; --y: 72%; --w: min(16vw, 260px); }
 .so-music { --x: 66.5%; --y: 66%; --w: min(11vw, 180px); }
+
+/* photobook line now lives with the shelf */
+.shelf-lede { text-align: center; margin: 3vh auto 0; max-width: 40em; font-size: clamp(18px, 1.7vw, 26px); color: var(--ink-soft); }
+.shelf-lede b { color: var(--ink); font-weight: 600; }

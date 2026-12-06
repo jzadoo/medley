@@ -342,17 +342,6 @@
       .to({}, { duration: 0.35 });
   })();
 
-  /* ================= MANIFESTO ================= */
-  gsap.from('.manifesto-title', {
-    y: 60, opacity: 0, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.manifesto-title', start: 'top 80%' },
-  });
-  $$('.edits li').forEach((li) => {
-    gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 82%' } })
-      .to(li, { '--strike': 1, duration: 0.45, ease: 'power2.inOut' })
-      .to(li, { '--write': 1, duration: 0.9, ease: 'power1.inOut' }, '+=0.05');
-  });
-
   /* ================= RITUAL ================= */
   (() => {
     const steps = $$('.ritual-steps li');
@@ -673,6 +662,7 @@
   })();
 
   gsap.from('.shelf-title', { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.shelf', start: 'top 75%' } });
+  gsap.from('.shelf-lede', { y: 30, opacity: 0, duration: 0.9, delay: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.shelf', start: 'top 75%' } });
   gsap.fromTo('.shelf-img', { y: 80, opacity: 0, scale: 0.95 }, {
     y: 0, opacity: 1, scale: 1, ease: 'power2.out',
     scrollTrigger: { trigger: '.shelf-shot', start: 'top 95%', end: 'top 45%', scrub: 0.6 },
