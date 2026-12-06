@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me(dley) — Collected from everywhere.</title>
+<meta name="description" content="Me(dley) gathers the records scattered across your apps into bundles. AI drafts, you decide — and every season, your story arrives on paper.">
+<meta property="og:title" content="Me(dley) — Collected from everywhere.">
+<meta property="og:description" content="When bundles gather, they become a chronology.">
+<meta property="og:image" content="assets/img/logo.png">
+<meta name="theme-color" content="#faef80">
+<link rel="icon" type="image/png" href="assets/letters/lp.png">
+<link rel="preload" href="assets/fonts/jejudoldam.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/uhbee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- scissors cursor -->
+<div class="cursor" aria-hidden="true">
+  <svg viewBox="0 0 64 64" width="56" height="56">
+    <g class="blade blade-a">
+      <path d="M30 32 L60 24" />
+      <path d="M30 32 L19 39" />
+      <circle cx="12" cy="43" r="7.5" />
+    </g>
+    <g class="blade blade-b">
+      <path d="M30 32 L60 40" />
+      <path d="M30 32 L19 25" />
+      <circle cx="12" cy="21" r="7.5" />
+    </g>
+    <circle class="pivot" cx="30" cy="32" r="2.6" />
+  </svg>
+  <span class="cursor-label"></span>
+</div>
+
+<!-- scroll progress as a cut line -->
+<div class="progress" aria-hidden="true">
+  <div class="progress-cut"></div>
+  <svg class="progress-snip" viewBox="0 0 64 64" width="26" height="26"><use href="#scissor-sym"/></svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="scissor-sym" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+        <path d="M30 32 L60 24"/><path d="M30 32 L19 39"/><circle cx="12" cy="43" r="7.5"/>
+        <path d="M30 32 L60 40"/><path d="M30 32 L19 25"/><circle cx="12" cy="21" r="7.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="nav-logo" href="#top" data-cursor="home"><img src="assets/img/logo.webp" alt="Me(dley)"></a>
+  <nav class="nav-links">
+    <a href="#story" data-cursor="read">story</a>
+    <a href="#film" data-cursor="watch">film</a>
+    <a href="#bundles" data-cursor="open">bundles</a>
+    <a href="#year" data-cursor="keep">the year</a>
+  </nav>
+  <a class="pill pill-ink" href="#subscribe" data-cursor="start">Start my box</a>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <div class="hero-pieces" aria-hidden="true">
+      <!-- physics bodies are created in JS from these templates -->
+      <div class="scrap scrap-photo" data-w="150"><img src="assets/img/f-swim.webp" alt=""><span class="tape"></span></div>
+      <div class="scrap bubble bubble-in">made it?</div>
+      <div class="scrap scrap-photo round" data-w="120"><img src="assets/img/f-cat.webp" alt=""></div>
+      <div class="scrap bubble bubble-out pink">are you up?</div>
+      <div class="scrap scrap-photo" data-w="140"><img src="assets/img/f-friends.webp" alt=""></div>
+      <div class="scrap voice"><i class="play"></i><span class="wave"></span>0:14</div>
+      <div class="scrap scrap-photo" data-w="130"><img src="assets/img/f-orange.webp" alt=""><span class="tape t2"></span></div>
+      <div class="scrap ticket">weekend museum<br><b>ADMIT ONE</b></div>
+      <div class="scrap scrap-photo round" data-w="110"><img src="assets/img/f-vinyl.webp" alt=""></div>
+      <div class="scrap pin">📍 Jeju</div>
+      <div class="scrap scrap-photo" data-w="150"><img src="assets/img/f-gallery.webp" alt=""></div>
+      <div class="scrap bubble bubble-in mint">always</div>
+    </div>
+    <div class="hero-letters" aria-label="Me(dley)"></div>
+
+    <p class="hero-hint hand" aria-hidden="true">go on, grab a letter <svg viewBox="0 0 60 40" width="46"><path d="M4 30 C 20 34, 40 26, 54 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M44 8 L55 7 L53 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <button class="pill pill-tidy" type="button" data-cursor="tidy">( put it back )</button>
+
+    <div class="hero-bottom">
+      <h1 class="hero-title"><span>Collected</span> <span>from everywhere.</span></h1>
+      <p class="hero-sub">Your records, cut into bundles. Your story, on paper — every season.</p>
+    </div>
+
+    <div class="hero-cutline" aria-hidden="true">
+      <div class="cutline-dash"></div>
+      <div class="cutline-gap"></div>
+      <svg class="cutline-scissors" viewBox="0 0 64 64"><use href="#scissor-sym"/></svg>
+      <span class="cutline-label hand">scroll to cut ✂</span>
+    </div>
+
+    <div class="hero-reveal" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ STORY : SCATTERED ============ -->
+<section class="story" id="story">
+  <div class="scatter">
+    <div class="scatter-titles">
+      <h2 class="scatter-t scatter-t1 display">Your days<br>are scattered.</h2>
+      <h2 class="scatter-t scatter-t2 display">We <em>cut</em> them<br>into bundles.</h2>
+    </div>
+    <div class="scatter-field" aria-hidden="true">
+      <div class="frag photo" style="--w:13vw"><img src="assets/img/f-swim.webp" alt=""></div>
+      <div class="frag bubble bubble-in">made it?</div>
+      <div class="frag photo round" style="--w:9vw"><img src="assets/img/f-flower.webp" alt=""></div>
+      <div class="frag voice"><i class="play"></i><span class="wave"></span>0:38</div>
+      <div class="frag photo" style="--w:11vw"><img src="assets/img/f-orange.webp" alt=""></div>
+      <div class="frag bubble bubble-out pink">are you up?</div>
+      <div class="frag photo" style="--w:12vw"><img src="assets/img/f-gallery.webp" alt=""></div>
+      <div class="frag pin">📍 Jeju, 87 km</div>
+      <div class="frag photo round" style="--w:8vw"><img src="assets/img/f-sea.webp" alt=""></div>
+      <div class="frag saved"><b>SAVED</b><img src="assets/img/f-coffee.webp" alt=""></div>
+      <div class="frag photo" style="--w:11vw"><img src="assets/img/f-friends.webp" alt=""></div>
+      <div class="frag bubble bubble-in mint">next weekend again?</div>
+      <div class="frag photo round" style="--w:8vw"><img src="assets/img/f-vinyl.webp" alt=""></div>
+      <div class="frag ticket">weekend museum<br><b>ADMIT ONE</b></div>
+      <div class="frag photo" style="--w:12vw"><img src="assets/img/f-coast.webp" alt=""></div>
+      <div class="frag photo round" style="--w:8vw"><img src="assets/img/f-cat.webp" alt=""></div>
+    </div>
+    <img class="scatter-paren lp" src="assets/letters/lp.png" alt="">
+    <img class="scatter-paren rp" src="assets/letters/rp.png" alt="">
+    <p class="scatter-foot hand">photos, chats, calls, places, playlists… all over the place.</p>
+  </div>
+</section>
+
+<!-- ============ SWAP : what's inside the brackets ============ -->
+<section class="swap" id="swap">
+  <div class="swap-pin">
+    <h2 class="display swap-title">What's inside changes.<br><span class="hl">Me stays.</span></h2>
+    <div class="swap-line" aria-live="polite">
+      <span class="swap-me"><img src="assets/letters/M.png" alt="M"><img src="assets/letters/e.png" alt="e"></span>
+      <img class="paren lp" src="assets/letters/lp.png" alt="(">
+      <span class="swap-word"></span>
+      <img class="paren rp" src="assets/letters/rp.png" alt=")">
+    </div>
+    <p class="swap-kind"></p>
+    <div class="swap-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <label class="swap-own"><span>your turn →</span><input class="swap-input" maxlength="12" placeholder="type anything" autocomplete="off" spellcheck="false" aria-label="Type what goes inside the brackets"></label>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto">
+  <h2 class="display manifesto-title">A photobook ends<br>when it's printed.<br><span class="hl">A Me(dley) keeps going.</span></h2>
+  <ul class="edits">
+    <li><span class="was">one book, then done</span><span class="now hand">a chronology that grows every year</span></li>
+    <li><span class="was">every page in the same frame</span><span class="now hand">every bundle gets its own shape</span></li>
+    <li><span class="was">a video flattened into a photo</span><span class="now hand">videos move. calls still speak.</span></li>
+    <li><span class="was">you place an order</span><span class="now hand">you edit your own history</span></li>
+  </ul>
+</section>
+
+<!-- ============ RITUAL ============ -->
+<section class="ritual">
+  <div class="ritual-pin">
+    <div class="ritual-copy">
+      <h2 class="display">AI drafts.<br>You decide.</h2>
+      <ol class="ritual-steps">
+        <li data-step="0"><b>Every month</b> — AI reads the signals and sends you a draft.</li>
+        <li data-step="1"><b>Cut</b> what doesn't belong.</li>
+        <li data-step="2"><b>Rewrite</b> it in your own words.</li>
+        <li data-step="3"><b>Approve.</b> Ten minutes, and it's yours.</li>
+      </ol>
+    </div>
+    <div class="draft">
+      <div class="draft-head">
+        <span class="draft-tag">December draft</span>
+        <span class="draft-bundle">(exhibition) · weekend museum</span>
+      </div>
+      <p class="draft-ai"><span class="ai-dot"></span>3 new records found for this bundle.</p>
+      <div class="draft-photos">
+        <figure><img src="assets/img/f-gallery.webp" alt="Gallery visit"><figcaption>12.06</figcaption></figure>
+        <figure class="draft-out"><img src="assets/img/f-coffee.webp" alt="Coffee"><figcaption>12.06</figcaption><span class="x">✕</span></figure>
+        <figure><img src="assets/img/f-art.webp" alt="Three paintings"><figcaption>12.13</figcaption></figure>
+      </div>
+      <div class="draft-text">
+        <p class="draft-sentence"><span class="ai-says">“A wonderful day full of art and inspiration!”</span><s class="strike"></s></p>
+        <p class="draft-hand hand">the window room, again. the light was unreal.</p>
+      </div>
+      <div class="draft-foot">
+        <span class="draft-meta">Arrives in your winter box</span>
+        <span class="draft-approve">Approve</span>
+      </div>
+      <div class="stamp">APPROVED<small>2026 · 12 · 06</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILM ============ -->
+<section class="film" id="film">
+  <div class="film-pin">
+    <div class="film-frame">
+      <img class="film-paren lp" src="assets/letters/lp.png" alt="">
+      <div class="film-screen" data-cursor="sound on">
+        <video class="film-video" playsinline muted loop preload="metadata"></video>
+        <button class="film-sound" type="button" aria-label="Toggle sound"><span>sound off</span></button>
+      </div>
+      <img class="film-paren rp" src="assets/letters/rp.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHORTS ============ -->
+<section class="shorts" id="shorts">
+  <div class="shorts-pin">
+    <h2 class="display shorts-title">Four bundles.<br><span>Four shorts.</span></h2>
+    <div class="deck">
+      <figure class="sf" data-v="trip" data-cursor="watch" style="--bg:#82beed"><video src="assets/video/trip.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>(trip)</b><span>fold-out</span></figcaption></figure>
+      <figure class="sf" data-v="friend" data-cursor="watch" style="--bg:#ffc7c9"><video src="assets/video/friend.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>(friend)</b><span>ring binder</span></figcaption></figure>
+      <figure class="sf" data-v="exhibition" data-cursor="watch" style="--bg:#c7df5c"><video src="assets/video/exhibition.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>(exhibition)</b><span>pocket folder</span></figcaption></figure>
+      <figure class="sf" data-v="music" data-cursor="watch" style="--bg:#a498e8"><video src="assets/video/music.mp4" muted loop playsinline preload="metadata"></video><figcaption><b>(music)</b><span>poster</span></figcaption></figure>
+    </div>
+    <p class="hand shorts-hint">click one to watch it big, with sound ♪</p>
+  </div>
+</section>
+
+<!-- ============ BUNDLES ============ -->
+<section class="bundles" id="bundles">
+  <div class="bundles-intro">
+    <h2 class="display">Every story grows differently.<br>So every bundle has <span class="hl">its own shape.</span></h2>
+    <div class="kinds">
+      <a class="kind" href="#b-trip" style="--c:var(--sky)" data-cursor="unfold">
+        <svg viewBox="0 0 80 50"><path d="M6 10 L22 6 L38 10 L54 6 L70 10 L70 44 L54 40 L38 44 L22 40 L6 44Z" /></svg>
+        <b>has an end</b><span>fold-out</span>
+      </a>
+      <a class="kind" href="#b-friend" style="--c:var(--pink)" data-cursor="clip on">
+        <svg viewBox="0 0 80 50"><path d="M40 4 a8 8 0 1 1 0.1 0" class="ring"/><rect x="18" y="14" width="24" height="32" rx="4" transform="rotate(-8 30 30)"/><rect x="38" y="14" width="24" height="32" rx="4" transform="rotate(8 50 30)"/></svg>
+        <b>never ends</b><span>ring binder</span>
+      </a>
+      <a class="kind" href="#b-exhibition" style="--c:var(--lime)" data-cursor="open">
+        <svg viewBox="0 0 80 50"><path d="M8 10 L36 10 L36 46 L8 46Z"/><path d="M38 10 L54 10 L58 5 L72 5 L72 46 L38 46Z"/><path d="M38 30 L72 26 L72 46 L38 46Z" class="pocket"/></svg>
+        <b>keeps stacking</b><span>pocket folder</span>
+      </a>
+      <a class="kind" href="#b-music" style="--c:var(--lav)" data-cursor="unfold">
+        <svg viewBox="0 0 80 50"><rect x="14" y="4" width="52" height="42" rx="2"/><path d="M14 18 H66 M14 32 H66" class="fold"/><path d="M58 8 l2 4 4 .6 -3 3 .7 4 -3.7 -2 -3.7 2 .7 -4 -3 -3 4 -.6z" class="star"/></svg>
+        <b>a year in data</b><span>poster</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- trip -->
+  <article class="bundle b-trip" id="b-trip" data-tint="#eaf4fc">
+    <div class="bundle-pin">
+      <header class="bundle-copy">
+        <span class="tape-label" style="--c:var(--sky)">a story with an end</span>
+        <h3 class="bundle-title" style="--c:var(--sky-deep)">(trip)</h3>
+        <p>A trip, a festival, a move. It has a first day and a last one — so it arrives as a <b>fold-out</b>. Open it, and it runs from beginning to end.</p>
+        <button class="watch" type="button" data-v="trip" style="--c:var(--sky)" data-cursor="play"><i></i>watch the (trip) short</button>
+      </header>
+      <div class="fold fold-x" data-src="assets/img/trip.webp" data-ratio="3.2837" data-n="5" data-cursor="unfold"></div>
+    </div>
+  </article>
+
+  <!-- friend -->
+  <article class="bundle b-friend" id="b-friend" data-tint="#fff1f1">
+    <div class="bundle-row">
+      <header class="bundle-copy">
+        <span class="tape-label" style="--c:var(--pink)">a story that never ends</span>
+        <h3 class="bundle-title" style="--c:var(--mint-deep)">(friend)</h3>
+        <p>A friendship, a club, a pet. No last page — so it lives on a <b>ring binder</b>. Every season new cards arrive, and you clip them on yourself.</p>
+        <p class="hand note">give it a nudge →</p>
+        <button class="watch" type="button" data-v="friend" style="--c:var(--pink)" data-cursor="play"><i></i>watch the (friend) short</button>
+      </header>
+      <div class="swing-wrap" data-cursor="nudge">
+        <div class="swing">
+          <img src="assets/img/friend.webp" alt="Friend bundle: shaped cards hanging on a mint ring" draggable="false">
+          <div class="new-card"><b>2027.01 · (FRIEND)</b><span>new card, just arrived</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- exhibition -->
+  <article class="bundle b-exhibition" id="b-exhibition" data-tint="#f6fbe0">
+    <div class="bundle-pin">
+      <header class="bundle-copy">
+        <span class="tape-label" style="--c:var(--lime)">a bundle that keeps stacking</span>
+        <h3 class="bundle-title" style="--c:var(--lav-deep)">(exhibition)</h3>
+        <p>Exhibitions, recipes, fandoms. Each record stands on its own — so they go in a <b>pocket folder</b>. Slip them in, pull them out, shuffle the order.</p>
+        <button class="watch" type="button" data-v="exhibition" style="--c:var(--lime)" data-cursor="play"><i></i>watch the (exhibition) short</button>
+      </header>
+      <div class="folder" data-cursor="open">
+        <div class="folder-right"></div>
+        <div class="folder-leaf">
+          <div class="leaf-front"></div>
+          <div class="leaf-back"><span class="cover-title">(exhibition)</span><span class="cover-sub">weekend museum · 07 pieces</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- music -->
+  <article class="bundle b-music" id="b-music" data-tint="#f1effc">
+    <div class="bundle-pin">
+      <header class="bundle-copy">
+        <span class="tape-label" style="--c:var(--lav)">a year, in data</span>
+        <h3 class="bundle-title" style="--c:var(--lav-deep)">(music)</h3>
+        <p>Your music, your closet, your shopping. It piles up on its own — so once a year it's folded into a <b>poster</b> that comes with your winter box.</p>
+        <button class="watch" type="button" data-v="music" style="--c:var(--lav)" data-cursor="play"><i></i>watch the (music) short</button>
+      </header>
+      <div class="fold fold-y" data-src="assets/img/music.webp" data-ratio="1.0563" data-n="3" data-cursor="unfold"></div>
+    </div>
+  </article>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Cut, keep, continue.</span><span>( )</span><span>Collected from everywhere.</span><span>( )</span><span>Cut, keep, continue.</span><span>( )</span><span>Collected from everywhere.</span><span>( )</span></div></div>
+
+<!-- ============ YEAR ============ -->
+<section class="year" id="year">
+  <div class="year-head">
+    <h2 class="display">One box a year.<br>A whole life, <span class="hl">at a glance.</span></h2>
+    <p class="lede">Every season's bundles land in one box. Inside the lid, your timeline fills up with stickers — and in December, you close the box on your year.</p>
+  </div>
+
+  <div class="boxshot">
+    <img class="boxshot-img" src="assets/img/yearbox.webp" alt="The 2026 year box: a clamshell box with a (2026) window cover, a timeline inside the lid, and the music, trip, exhibition and friend bundles inside" draggable="false">
+    <button class="hot" type="button" data-v="music" style="--x:72%;--y:37%;--c:var(--lav)" data-cursor="watch"><i></i><span>(music) · poster</span></button>
+    <button class="hot" type="button" data-v="trip" style="--x:66%;--y:72%;--c:var(--sky)" data-cursor="watch"><i></i><span>(trip) · fold-out</span></button>
+    <button class="hot" type="button" data-v="exhibition" style="--x:85%;--y:47%;--c:var(--lime)" data-cursor="watch"><i></i><span>(exhibition) · pocket folder</span></button>
+    <button class="hot" type="button" data-v="friend" style="--x:85%;--y:73%;--c:var(--pink)" data-cursor="watch"><i></i><span>(friend) · ring binder</span></button>
+    <span class="boxshot-note n1 hand">the (2026) window — you pick the cover card</span>
+    <span class="boxshot-note n2 hand">your timeline lives inside the lid</span>
+  </div>
+  <p class="tray-note hand">every season brings stickers — drag one onto the box ↑</p>
+  <div class="sticker-tray" aria-label="Stickers you can drag onto the box">
+    <span class="sticker" style="--c:var(--butter)">first snow</span>
+    <span class="sticker round" style="--c:var(--pink)">♥</span>
+    <span class="sticker" style="--c:var(--sky)">( moved! )</span>
+    <span class="sticker round" style="--c:var(--lime)">★</span>
+    <span class="sticker" style="--c:var(--lav)">new job</span>
+    <span class="sticker round" style="--c:var(--mint)">:)</span>
+  </div>
+
+  <div class="shelf">
+    <h3 class="display shelf-title">When bundles gather,<br>they become a <span class="hl">chronology.</span></h3>
+    <div class="shelf-row">
+      <div class="spine" style="--c:var(--sky)"><span class="win">( )</span><b>2026</b><small>from autumn</small></div>
+      <div class="spine" style="--c:var(--pink)"><span class="win">( )</span><b>2027</b></div>
+      <div class="spine" style="--c:var(--lime)"><span class="win">( )</span><b>2028</b></div>
+      <div class="spine" style="--c:var(--lav)"><span class="win">( )</span><b>2029</b></div>
+      <div class="spine" style="--c:var(--butter)"><span class="win">( )</span><b>2030</b></div>
+      <div class="spine ghost"><span class="win">( )</span><b>20__</b></div>
+    </div>
+    <div class="shelf-board"></div>
+  </div>
+</section>
+
+<!-- ============ SUBSCRIBE ============ -->
+<section class="subscribe" id="subscribe">
+  <div class="sub-head">
+    <h2 class="display">Your first box<br>is one cut away.</h2>
+  </div>
+
+  <div class="app" data-step="0">
+    <div class="app-progress"><span class="app-dash"></span><svg class="app-snip" viewBox="0 0 64 64"><use href="#scissor-sym"/></svg></div>
+
+    <!-- step 0 -->
+    <div class="step" data-s="0">
+      <h3>Connect where you already record.</h3>
+      <p class="muted">Keep recording the way you always do. We only read the signals.</p>
+      <div class="sources">
+        <label class="src"><input type="checkbox" checked><span>📷 Photos</span></label>
+        <label class="src"><input type="checkbox" checked><span>💬 Chats</span></label>
+        <label class="src"><input type="checkbox"><span>✨ Social</span></label>
+        <label class="src"><input type="checkbox" checked><span>📍 Places</span></label>
+        <label class="src"><input type="checkbox"><span>🎧 Music</span></label>
+        <label class="src"><input type="checkbox"><span>🗓 Calendar</span></label>
+      </div>
+      <button class="pill pill-ink big" data-go="scan" type="button">Let the AI read the signals →</button>
+    </div>
+
+    <!-- scanning -->
+    <div class="step" data-s="scan">
+      <div class="scan">
+        <div class="scan-paren">(<span class="scan-dots"><i></i><i></i><i></i></span>)</div>
+        <p class="scan-line">reading 2,413 photos…</p>
+      </div>
+    </div>
+
+    <!-- step 1 -->
+    <div class="step" data-s="1">
+      <h3>Here's what we found. <span class="hl">You decide.</span></h3>
+      <p class="muted">Tick the bundles you want, rename them, or add your own.</p>
+      <div class="cands">
+        <label class="cand" style="--c:var(--lime)"><input type="checkbox" checked>
+          <i class="shape folder-s"></i>
+          <span class="cand-body"><input class="cand-name" value="weekend museum" aria-label="Bundle name"><small>7 exhibitions in 6 months · pocket folder</small></span></label>
+        <label class="cand" style="--c:var(--sky)"><input type="checkbox" checked>
+          <i class="shape fold-s"></i>
+          <span class="cand-body"><input class="cand-name" value="trips" aria-label="Bundle name"><small>3 trips this year · fold-out</small></span></label>
+        <label class="cand" style="--c:var(--butter)"><input type="checkbox">
+          <i class="shape folder-s"></i>
+          <span class="cand-body"><input class="cand-name" value="recipes" aria-label="Bundle name"><small>12 saved cooking reels · pocket folder</small></span></label>
+        <label class="cand" style="--c:var(--lav)"><input type="checkbox" checked>
+          <i class="shape poster-s"></i>
+          <span class="cand-body"><input class="cand-name" value="my year in music" aria-label="Bundle name"><small>your most-played songs · poster</small></span></label>
+      </div>
+      <div class="add-own">
+        <input class="own-name" placeholder="+ add your own (e.g. our cat)" aria-label="Add your own bundle">
+        <div class="own-ask" hidden>
+          <p class="ai-q"><span class="ai-dot"></span><span class="own-q">Does the order matter, and does it ever end?</span></p>
+          <div class="own-kinds">
+            <button type="button" data-k="fold-out" style="--c:var(--sky)">has an end</button>
+            <button type="button" data-k="ring binder" style="--c:var(--pink)">never ends</button>
+            <button type="button" data-k="pocket folder" style="--c:var(--lime)">keeps stacking</button>
+            <button type="button" data-k="poster" style="--c:var(--lav)">a year in data</button>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Bundles about people come later. After a few months we'll ask — gently.</p>
+      <div class="step-nav"><button class="pill ghost" data-go="0" type="button">← back</button><button class="pill pill-ink" data-go="2" type="button">Looks right →</button></div>
+    </div>
+
+    <!-- step 2 -->
+    <div class="step" data-s="2">
+      <h3>Your box, your rhythm.</h3>
+      <div class="plans">
+        <label class="plan"><input type="radio" name="plan" value="season" checked>
+          <span class="plan-card"><b>Seasonal</b><span class="price">₩24,900<small>/ season</small></span><small>4 boxes a year · drafts every month · stickers each season</small></span></label>
+        <label class="plan"><input type="radio" name="plan" value="year">
+          <span class="plan-card"><b>Whole year</b><span class="price">₩89,000<small>/ year</small></span><small>everything in seasonal · the year box included · year-end poster</small></span><span class="plan-badge hand">best for keeping</span></label>
+      </div>
+      <div class="fields">
+        <label><span>Name</span><input id="f-name" autocomplete="name" placeholder="Seo-yeon"></label>
+        <label><span>Email</span><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      </div>
+      <p class="start-note">Starting <b>2026 · from winter</b> — your first year begins short, and that's part of the story.</p>
+      <p class="form-err" role="alert"></p>
+      <div class="step-nav"><button class="pill ghost" data-go="1" type="button">← back</button><button class="pill pill-ink" data-go="3" type="button">Review my draft →</button></div>
+    </div>
+
+    <!-- step 3 -->
+    <div class="step" data-s="3">
+      <h3>One last decision is yours.</h3>
+      <div class="summary">
+        <div class="sum-row"><span>for</span><b class="sum-name"></b></div>
+        <div class="sum-row"><span>plan</span><b class="sum-plan"></b></div>
+        <div class="sum-row"><span>bundles</span><div class="sum-bundles"></div></div>
+        <div class="sum-row"><span>first box</span><b>Winter 2026 · kraft mailer</b></div>
+      </div>
+      <button class="hold" type="button" data-cursor="hold">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="hold-bg"/><circle cx="60" cy="60" r="54" class="hold-fill"/></svg>
+        <span>press &amp; hold<br><b>to approve</b></span>
+      </button>
+      <div class="step-nav"><button class="pill ghost" data-go="2" type="button">← back</button></div>
+    </div>
+
+    <!-- done -->
+    <div class="step" data-s="done">
+      <div class="mailer">
+        <div class="box">
+          <div class="box-back"></div>
+          <div class="box-inside">
+            <span class="mini" style="--c:var(--sky)"></span><span class="mini" style="--c:var(--lime)"></span><span class="mini" style="--c:var(--lav)"></span>
+          </div>
+          <div class="box-front"><span class="box-logo"><img src="assets/img/logo.webp" alt=""></span></div>
+          <div class="box-lid"><span class="box-label"></span></div>
+        </div>
+      </div>
+      <h3 class="done-title">See you this winter, <span class="done-name"></span>.</h3>
+      <p class="muted">Your 2026 chronology has begun. First draft lands next month.</p>
+      <p class="order">order no. <b class="order-no"></b></p>
+      <p class="hand done-slogan">cut, keep, continue.</p>
+      <button class="pill ghost" data-go="restart" type="button">start over</button>
+    </div>
+  </div>
+  <p class="disclaimer">A concept for a class project — nothing you type here is sent anywhere.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img class="foot-logo" src="assets/img/logo.webp" alt="Me(dley)">
+  <p class="foot-slogans display">Collected from everywhere.<br>Cut, keep, continue.</p>
+  <div class="foot-row"><span>@medleyme</span><span>personal chronology · 2026</span><a href="#top" data-cursor="up">back to the top ↑</a></div>
+</footer>
+
+<div class="lightbox" hidden>
+  <button class="lb-close" type="button" data-cursor="close">✕ close</button>
+  <div class="lb-frame"><video playsinline loop></video></div>
+  <p class="lb-cap hand"></p>
+</div>
+<div class="confetti" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
