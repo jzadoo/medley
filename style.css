@@ -625,3 +625,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .nav-links a:hover, .nav-links a.on, .nav-links a:nth-child(even):hover, .nav-links a:nth-child(even).on { background: none; rotate: 0deg; }
 .nav-links a.on { font-weight: 600; }
 .nav-links a::before, .nav-links a::after { font-size: 22px; }
+
+/* a little tighter between the four objects */
+.bundle-pin, .bundle-row { min-height: 78vh; min-height: 78svh; padding-top: 4vh; padding-bottom: 4vh; }
+.bundle + .bundle .bundle-pin, .bundle + .bundle .bundle-row { padding-top: 4vh; }
