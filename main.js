@@ -58,6 +58,14 @@
     addEventListener('pointerup', () => setTimeout(() => cur.classList.remove('snip'), 90));
   }
 
+  /* ---------------- nav logo appears after the hero ---------------- */
+  {
+    const navLogo = $('.nav-logo');
+    const upd = () => navLogo.classList.toggle('show', scrollY > innerHeight * 0.35);
+    upd();
+    addEventListener('scroll', upd, { passive: true });
+  }
+
   /* ---------------- progress cut line ---------------- */
   const snipEl = $('.progress-snip'), cutEl = $('.progress-cut');
   ScrollTrigger.create({
@@ -96,7 +104,7 @@
     });
 
     function home(m) {
-      const ox = W / 2 - (LOGO_W * s) / 2, oy = H * 0.37 - (LOGO_H * s) / 2;
+      const ox = W / 2 - (LOGO_W * s) / 2 + LOGO_W * s * 0.035, oy = H * 0.43 - (LOGO_H * s) / 2;
       return { x: ox + (m.x + m.w / 2) * s, y: oy + (m.y + m.h / 2) * s };
     }
 
@@ -104,7 +112,7 @@
       Composite.clear(world, false, true);
       W = stage.clientWidth; H = stage.clientHeight;
       s = Math.min((W * (W < 700 ? 0.86 : 0.56)) / LOGO_W, (H * 0.26) / LOGO_H, 1.4);
-      hint.style.top = H * 0.37 - (LOGO_H * s) / 2 - 46 + 'px';
+      hint.style.top = H * 0.43 - (LOGO_H * s) / 2 - 46 + 'px';
       const th = 200;
       walls = [
         Bodies.rectangle(W / 2, H * FLOOR + th / 2, W * 3, th, { isStatic: true }),

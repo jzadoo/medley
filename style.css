@@ -588,3 +588,7 @@ body:has(.sub-page) { background: var(--pink); }
 .fold, .folder, .swing-wrap { max-width: min(100%, 980px); justify-self: center; }
 .live-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 .swing .live-clip { overflow: visible; }
+
+/* nav logo hidden on the first screen of the home page */
+.nav-logo { transition: opacity .4s ease, transform .4s cubic-bezier(.3,1.4,.5,1); }
+body:not(:has(.sub-page)) .nav-logo:not(.show) { opacity: 0; transform: translateY(-14px) scale(.9); pointer-events: none; }
