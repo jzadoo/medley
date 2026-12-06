@@ -707,3 +707,9 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .ritual-steps li { color: rgba(57,47,45,.5); transition: color .3s; }
 .ritual-steps li.on { color: var(--ink); }
 .ritual-steps li:not(.on)::before { background: color-mix(in srgb, var(--c) 55%, #82beed); border-color: rgba(57,47,45,.45); color: rgba(57,47,45,.55); }
+/* bigger ritual steps; the key word in Jeju Doldam */
+.ritual-steps { gap: 26px; }
+.ritual-steps li { font-size: clamp(19px, 1.7vw, 26px); line-height: 1.35; padding-left: 74px; }
+.ritual-steps li b { font-family: var(--display); font-weight: 400; font-size: 1.2em; letter-spacing: .01em; }
+.ritual-steps li::before { width: 54px; height: 54px; font-size: 27px; }
+.ritual-steps::before { left: 26px; }
