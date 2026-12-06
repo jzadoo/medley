@@ -712,7 +712,7 @@
       onToggle: (st) => { inView = st.isActive; if (inView) play(); else v.pause(); },
     });
 
-    const lp = $('.film-paren.lp'), rp = $('.film-paren.rp');
+    const lp = $('.film-paren.lp'), rp = $('.film-paren.rp'), filmTitle = $('.film-title');
     const st = { p: 0 };
     const apply = () => {
       const w = screen.offsetWidth, h = screen.offsetHeight;
@@ -725,6 +725,8 @@
       lp.style.transform = `translateX(${-off}px) rotate(${-8 * st.p}deg)`;
       rp.style.transform = `translateX(${off}px) rotate(${8 * st.p}deg)`;
       lp.style.opacity = rp.style.opacity = fade;
+      filmTitle.style.opacity = clamp(0, 1, 1 - st.p / 0.45);
+      filmTitle.style.transform = `translateY(${-40 * st.p}px)`;
     };
     apply();
     addEventListener('resize', apply);

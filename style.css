@@ -651,3 +651,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .ghost-box b, .ghost-box .win { position: absolute; left: 0; right: 0; text-align: center; transform: translateY(-50%); }
 .ghost-box b { top: 33%; }
 .ghost-box .win { top: 53%; }
+
+/* main film title */
+.film-title { position: absolute; top: 11vh; left: 0; right: 0; text-align: center; color: #fff; font-size: clamp(40px, 5.5vw, 88px); z-index: 2; pointer-events: none; }
+.film-title span { color: var(--butter); }
