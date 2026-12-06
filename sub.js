@@ -147,8 +147,9 @@
     const hold = $('.hold'), fill = $('.hold-fill');
     const LEN = 339.3;
     let tw = null;
-    function resetHold() { if (tw) tw.kill(); gsap.set(fill, { strokeDashoffset: LEN }); }
+    function resetHold() { if (tw) tw.kill(); gsap.set(fill, { strokeDashoffset: LEN, opacity: 0 }); }
     const start = (e) => {
+      gsap.set(fill, { opacity: 1 });
       e.preventDefault();
       if (tw) tw.kill();
       tw = gsap.to(fill, { strokeDashoffset: 0, duration: 1.1, ease: 'none', onComplete: approve });
@@ -157,7 +158,7 @@
     const stop = () => {
       if (!tw || tw.progress() === 1) return;
       tw.kill();
-      tw = gsap.to(fill, { strokeDashoffset: LEN, duration: 0.4 });
+      tw = gsap.to(fill, { strokeDashoffset: LEN, duration: 0.4, onComplete: () => gsap.set(fill, { opacity: 0 }) });
       gsap.to(hold, { scale: 1, duration: 0.3 });
     };
     hold.addEventListener('pointerdown', start);

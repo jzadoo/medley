@@ -615,3 +615,7 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 /* one object per screen */
 .bundle-pin, .bundle-row { min-height: 100vh; min-height: 100svh; align-content: center; }
 .bundle + .bundle .bundle-pin, .bundle + .bundle .bundle-row { padding-top: 7vh; }
+
+/* approve ring: keep the svg its full size so the ring is centered; no dot before pressing */
+.hold svg { max-width: none; }
+.hold-fill { opacity: 0; }
