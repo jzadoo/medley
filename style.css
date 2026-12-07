@@ -773,5 +773,9 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .hero-title .every i:nth-child(5n+2) { color: #f07f8e; transform: rotate(3deg) translateY(-2px); }
 .hero-title .every i:nth-child(5n+3) { color: #35b27a; transform: rotate(-2deg) translateY(2px); }
 .hero-title .every i:nth-child(5n+4) { color: #7262d6; transform: rotate(4deg); }
-.hero-title .every i:nth-child(5n+5) { color: #ec9b2e; transform: rotate(-3deg) translateY(-1px); }
+.hero-title .every i:nth-child(5n+5) { color: #e4573d; transform: rotate(-3deg) translateY(-1px); }
 .hero-title .every i:last-child { color: var(--ink); transform: none; }
+
+/* hero: the area under the cut line is already the yellow paper */
+.hero-ground { position: absolute; left: 0; right: 0; top: var(--floor); bottom: 0; background: var(--butter); }
+.cutline-gap { background: linear-gradient(var(--paper) 50%, var(--butter) 50%); }
