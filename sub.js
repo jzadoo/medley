@@ -132,7 +132,7 @@
     function fillSummary() {
       $('.sum-name').textContent = $('#f-name').value.trim();
       const plan = $('input[name=plan]:checked').value;
-      $('.sum-plan').textContent = plan === 'year' ? 'Whole year · ₩89,000' : 'Seasonal · ₩24,900 / season';
+      $('.sum-plan').textContent = plan === 'year' ? 'Whole year · ₩0' : 'Seasonal · ₩0 / season';
       const wrap = $('.sum-bundles'); wrap.innerHTML = '';
       $$('.cand').forEach((c) => {
         if (!$(':scope > input', c).checked) return;
