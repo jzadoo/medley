@@ -766,3 +766,12 @@ body:not(:has(.sub-page)) .progress:not(.show) { opacity: 0; }
 .step-nav { margin-top: 34px; }
 
 .hero-hint.wait { visibility: hidden; }
+
+/* hero: "everywhere." in many colors, like letters collected from everywhere */
+.hero-title .every i { font-style: normal; display: inline-block; }
+.hero-title .every i:nth-child(5n+1) { color: #3f8fd2; transform: rotate(-4deg); }
+.hero-title .every i:nth-child(5n+2) { color: #f07f8e; transform: rotate(3deg) translateY(-2px); }
+.hero-title .every i:nth-child(5n+3) { color: #35b27a; transform: rotate(-2deg) translateY(2px); }
+.hero-title .every i:nth-child(5n+4) { color: #7262d6; transform: rotate(4deg); }
+.hero-title .every i:nth-child(5n+5) { color: #ec9b2e; transform: rotate(-3deg) translateY(-1px); }
+.hero-title .every i:last-child { color: var(--ink); transform: none; }
